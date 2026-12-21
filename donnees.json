@@ -1,0 +1,241 @@
+{
+  "couleurs": {
+    "nuit": "#140818",
+    "prune": "#24102c",
+    "prune2": "#341a3f",
+    "violet": "#5a1b73",
+    "or": "#d9b26a",
+    "orClair": "#f3dca4",
+    "creme": "#f7efe4"
+  },
+  "annonce": {
+    "active": false,
+    "texte": "✨ Offre d'ouverture : -10 % sur votre première pose d'ongles !"
+  },
+  "contact": {
+    "whatsapp": "221784445203",
+    "telephone": "+221 78 444 52 03",
+    "email": "nadegevah93@gmail.com",
+    "adresse": "À côté de la Pharmacie Radja,\nderrière la Grande Mosquée,\nnon loin de l'école japonaise,\nHann Maristes 1 — Dakar",
+    "instagram": "nadrey_beauty",
+    "tiktok": "nadreybeauty",
+    "facebook": "",
+    "maps": "https://maps.app.goo.gl/3JLXkjexiAr4Zf6s6"
+  },
+  "horaires": [
+    {
+      "jour": "Lun – Ven",
+      "heures": "9h – 20h"
+    },
+    {
+      "jour": "Samedi",
+      "heures": "9h – 21h"
+    },
+    {
+      "jour": "Dimanche",
+      "heures": "Sur rendez-vous"
+    }
+  ],
+  "textes": {
+    "bienvenue1": "Bienvenue dans notre nouvel espace beauté, à côté de la Pharmacie Radja, derrière la Grande Mosquée de Hann Maristes 1. Ici, chaque cliente est reçue comme une reine.",
+    "bienvenue2": "Tresses, twists, locks, coiffures de cérémonie ou onglerie : nous prenons le temps de vous écouter, de vous conseiller et de créer la coiffure qui vous ressemble, avec des mèches et des produits choisis avec soin.",
+    "equipe": "Derrière chaque coiffure et chaque pose d'ongles, il y a une équipe de professionnelles passionnées, attentives à chaque détail. Chez Nadrey, on prend le temps : de vous écouter, de vous conseiller et de prendre soin de vos cheveux comme de vos mains.",
+    "citation": "« Chaque cliente mérite de repartir en se sentant reine. »",
+    "tarifs": "Tarifs indicatifs, selon la longueur et le modèle."
+  },
+  "afficherPrix": true,
+  "prestations": [
+    {
+      "code": "A1",
+      "nom": "Box braids",
+      "cat": "Tresses",
+      "couleur": "#5a1b73",
+      "prix": ""
+    },
+    {
+      "code": "A2",
+      "nom": "Knotless braids",
+      "cat": "Tresses",
+      "couleur": "#6f2a8a",
+      "prix": ""
+    },
+    {
+      "code": "A3",
+      "nom": "Nattes collées",
+      "cat": "Tresses",
+      "couleur": "#843a9f",
+      "prix": ""
+    },
+    {
+      "code": "A4",
+      "nom": "Cornrows stylisés",
+      "cat": "Tresses",
+      "couleur": "#9a4fb3",
+      "prix": ""
+    },
+    {
+      "code": "B1",
+      "nom": "Twists",
+      "cat": "Twist",
+      "couleur": "#3d0f52",
+      "prix": ""
+    },
+    {
+      "code": "B2",
+      "nom": "Passion twists",
+      "cat": "Twist",
+      "couleur": "#4b1663",
+      "prix": ""
+    },
+    {
+      "code": "B3",
+      "nom": "Vanilles",
+      "cat": "Twist",
+      "couleur": "#5e2475",
+      "prix": ""
+    },
+    {
+      "code": "B4",
+      "nom": "Mini twists",
+      "cat": "Twist",
+      "couleur": "#7a3a90",
+      "prix": ""
+    },
+    {
+      "code": "C1",
+      "nom": "Départ de locks",
+      "cat": "Locks",
+      "couleur": "#b5651d",
+      "prix": ""
+    },
+    {
+      "code": "C2",
+      "nom": "Retwist / entretien",
+      "cat": "Locks",
+      "couleur": "#c97a2b",
+      "prix": ""
+    },
+    {
+      "code": "C3",
+      "nom": "Coiffage de locks",
+      "cat": "Locks",
+      "couleur": "#d98c35",
+      "prix": ""
+    },
+    {
+      "code": "C4",
+      "nom": "Coloration locks",
+      "cat": "Locks",
+      "couleur": "#e09a45",
+      "prix": ""
+    },
+    {
+      "code": "D1",
+      "nom": "Chignon",
+      "cat": "Coiffures cérémonie",
+      "couleur": "#3a2318",
+      "prix": ""
+    },
+    {
+      "code": "D2",
+      "nom": "Coiffure de mariée",
+      "cat": "Coiffures cérémonie",
+      "couleur": "#4a2c1d",
+      "prix": ""
+    },
+    {
+      "code": "D3",
+      "nom": "Coiffure lisse / wave",
+      "cat": "Coiffures cérémonie",
+      "couleur": "#2c1a12",
+      "prix": ""
+    },
+    {
+      "code": "D4",
+      "nom": "Pose de perruque",
+      "cat": "Coiffures cérémonie",
+      "couleur": "#5a3522",
+      "prix": ""
+    },
+    {
+      "code": "E1",
+      "nom": "Pose gel",
+      "cat": "Onglerie",
+      "couleur": "#c2185b",
+      "prix": ""
+    },
+    {
+      "code": "E2",
+      "nom": "Capsules",
+      "cat": "Onglerie",
+      "couleur": "#d4607f",
+      "prix": ""
+    },
+    {
+      "code": "E3",
+      "nom": "French manucure",
+      "cat": "Onglerie",
+      "couleur": "#e8a0b4",
+      "prix": ""
+    },
+    {
+      "code": "E4",
+      "nom": "Nail art",
+      "cat": "Onglerie",
+      "couleur": "#9c1d3c",
+      "prix": ""
+    }
+  ],
+  "galerie": [
+    {
+      "fichier": "images/galerie/ongles-2.jpg",
+      "legende": "Onglerie",
+      "cat": "onglerie"
+    },
+    {
+      "fichier": "images/galerie/locks-1.jpg",
+      "legende": "Locks",
+      "cat": "locks"
+    },
+    {
+      "fichier": "images/galerie/ongles-4.jpg",
+      "legende": "Onglerie",
+      "cat": "onglerie"
+    },
+    {
+      "fichier": "images/galerie/ceremonie-1.jpg",
+      "legende": "Coiffure cérémonie",
+      "cat": "ceremonie"
+    },
+    {
+      "fichier": "images/galerie/ongles-1.jpg",
+      "legende": "Onglerie",
+      "cat": "onglerie"
+    },
+    {
+      "fichier": "images/galerie/ongles-5.jpg",
+      "legende": "Onglerie",
+      "cat": "onglerie"
+    },
+    {
+      "fichier": "images/galerie/ongles-3.jpg",
+      "legende": "Onglerie",
+      "cat": "onglerie"
+    },
+    {
+      "fichier": "images/galerie/ongles-7.jpg",
+      "legende": "Onglerie",
+      "cat": "onglerie"
+    },
+    {
+      "fichier": "images/galerie/ongles-6.jpg",
+      "legende": "Onglerie",
+      "cat": "onglerie"
+    }
+  ],
+  "equipe": [
+    "images/galerie/locks-1.jpg",
+    "images/galerie/ongles-5.jpg",
+    "images/galerie/ceremonie-1.jpg"
+  ]
+}

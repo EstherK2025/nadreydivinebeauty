@@ -36,7 +36,7 @@
 
   /* ===== En-tête ===== */
   header{position:fixed;inset:0 0 auto;z-index:40;transition:background .4s,backdrop-filter .4s}
-  header.defile{background:rgba(20,8,24,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(217,178,106,.15)}
+  header.defile{background:rgba(20,8,24,.85);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--or) 15%,transparent)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:84px}
   .logo{display:flex;align-items:center;gap:.8rem}
   .logo img{width:46px}
@@ -77,15 +77,15 @@
   /* ===== Bienvenue ===== */
   .bienvenue-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:5rem;align-items:center}
   .medaillon{position:relative;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
-    background:radial-gradient(circle,var(--prune-2),var(--prune) 70%);border:1px solid rgba(217,178,106,.4)}
-  .medaillon::before{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px dashed rgba(217,178,106,.3);animation:tourne 80s linear infinite}
+    background:radial-gradient(circle,var(--prune-2),var(--prune) 70%);border:1px solid color-mix(in srgb,var(--or) 40%,transparent)}
+  .medaillon::before{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--or) 30%,transparent);animation:tourne 80s linear infinite}
   @keyframes tourne{to{transform:rotate(360deg)}}
   .medaillon img{width:62%}
   .bienvenue p{color:var(--doux);margin-bottom:1.2rem}
   .titre-nom .petit{display:block;font-size:.5em;letter-spacing:.35em;color:var(--doux);font-weight:400;margin-bottom:.6rem}
   .titre-nom .nom{display:block;font-size:1.25em;font-weight:600;letter-spacing:.1em;line-height:1.1;
     background:linear-gradient(100deg,#c99a45 0%,var(--or-clair) 45%,#e9c77d 60%,#b8863a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 2px 14px rgba(217,178,106,.25))}
+    filter:drop-shadow(0 2px 14px color-mix(in srgb,var(--or) 25%,transparent))}
   .signature{font-size:2.2rem;margin:1rem 0 2rem}
 
   /* ===== L'équipe ===== */
@@ -94,15 +94,15 @@
   .equipe .entete p{color:var(--doux)}
   .equipe-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
   .metier{text-align:center}
-  .metier-photo{aspect-ratio:4/5;border-radius:999px 999px 8px 8px;overflow:hidden;border:1px solid rgba(217,178,106,.5);margin-bottom:1.6rem;
-    box-shadow:0 0 0 8px var(--prune),0 0 0 9px rgba(217,178,106,.25)}
+  .metier-photo{aspect-ratio:4/5;border-radius:999px 999px 8px 8px;overflow:hidden;border:1px solid color-mix(in srgb,var(--or) 50%,transparent);margin-bottom:1.6rem;
+    box-shadow:0 0 0 8px var(--prune),0 0 0 9px color-mix(in srgb,var(--or) 25%,transparent)}
   .metier-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
   .metier:hover .metier-photo img{transform:scale(1.06)}
   .metier .role{font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--or);display:block;margin-bottom:.4rem}
   .metier h3{font-size:1.45rem;margin-bottom:.8rem;color:var(--creme)}
   .metier p{color:var(--doux);font-size:.93rem;max-width:300px;margin:auto}
-  .valeurs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:5rem;border-top:1px solid rgba(217,178,106,.2);border-bottom:1px solid rgba(217,178,106,.2)}
-  .valeur{padding:2rem 1rem;text-align:center;border-right:1px solid rgba(217,178,106,.2)}
+  .valeurs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:5rem;border-top:1px solid color-mix(in srgb,var(--or) 20%,transparent);border-bottom:1px solid color-mix(in srgb,var(--or) 20%,transparent)}
+  .valeur{padding:2rem 1rem;text-align:center;border-right:1px solid color-mix(in srgb,var(--or) 20%,transparent)}
   .valeur:last-child{border-right:none}
   .valeur b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase;color:var(--or-clair);margin-bottom:.3rem}
   .valeur span{font-size:.82rem;color:var(--doux)}
@@ -113,7 +113,7 @@
     .equipe-grille{grid-template-columns:1fr;max-width:380px;margin:auto;gap:3.5rem}
     .valeurs{grid-template-columns:1fr 1fr}
     .valeur:nth-child(2){border-right:none}
-    .valeur:nth-child(-n+2){border-bottom:1px solid rgba(217,178,106,.2)}
+    .valeur:nth-child(-n+2){border-bottom:1px solid color-mix(in srgb,var(--or) 20%,transparent)}
   }
 
   /* ===== Distributeur + fauteuil ===== */
@@ -158,7 +158,7 @@
   .coin-fauteuil{text-align:center;position:relative}
   .alcove{position:relative;border-radius:999px 999px 18px 18px;padding:90px 20px 24px;
     background:radial-gradient(ellipse at 50% 30%,rgba(243,220,164,.18),transparent 70%),linear-gradient(180deg,#3a1b44,#24102c);
-    box-shadow:0 0 0 2px rgba(243,220,164,.8),0 0 30px 4px rgba(217,178,106,.45)}
+    box-shadow:0 0 0 2px rgba(243,220,164,.8),0 0 30px 4px color-mix(in srgb,var(--or) 45%,transparent)}
   .alcove .script{font-size:2rem;display:block;line-height:1}
   .alcove .maj{font-size:.6rem;color:var(--doux);display:block;margin-bottom:.5rem}
   .fauteuil{background:none;border:none;width:100%;max-width:230px;margin:auto;display:block;transition:transform .3s}
@@ -169,10 +169,15 @@
 
   /* ===== Galerie en arches ===== */
   .galerie-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;margin:3rem auto 0;max-width:1000px}
-  .cadre{aspect-ratio:3/4.4;border-radius:999px 999px 6px 6px;overflow:hidden;position:relative;border:1px solid rgba(217,178,106,.45);
+  .cadre{aspect-ratio:3/4.4;border-radius:999px 999px 6px 6px;overflow:hidden;position:relative;border:1px solid color-mix(in srgb,var(--or) 45%,transparent);
     background:linear-gradient(160deg,var(--prune-2),var(--prune))}
   .cadre:nth-child(3n+2){margin-top:3rem}
 
+  /* Bandeau d'annonce (géré depuis l'espace admin) */
+  .annonce{margin:2.2rem auto 0;max-width:min(92%,760px);text-align:center;padding:.9rem 1.6rem;border:1px solid var(--or);border-radius:40px;color:var(--or-clair);background:linear-gradient(90deg,color-mix(in srgb,var(--or) 8%,transparent),color-mix(in srgb,var(--or) 18%,transparent),color-mix(in srgb,var(--or) 8%,transparent));font-size:.95rem;letter-spacing:.03em}
+  .annonce[hidden]{display:none}
+  .case-prix{display:block;font-size:.62rem;color:#9c6b1c;font-weight:500;margin-top:1px}
+  .article small i{font-style:normal;color:var(--or)}
   /* Galerie en carrousel courbé */
   #galerie,#etapes{overflow:hidden}
   html,body{overflow-x:hidden}
@@ -184,10 +189,10 @@
   .carrousel .cadre:not(.centre) figcaption{opacity:0}
   .carrousel .cadre figcaption{transition:opacity .5s}
   .carrousel-nav{display:flex;justify-content:center;align-items:center;gap:1.4rem;margin-top:.4rem}
-  .carrousel-nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(217,178,106,.5);background:none;color:var(--or);font-size:1.4rem;line-height:1;transition:.25s}
+  .carrousel-nav button{width:46px;height:46px;border-radius:50%;border:1px solid color-mix(in srgb,var(--or) 50%,transparent);background:none;color:var(--or);font-size:1.4rem;line-height:1;transition:.25s}
   .carrousel-nav button:hover{background:var(--or);color:var(--nuit)}
   .points{display:flex;gap:.45rem}
-  .points i{width:7px;height:7px;border-radius:50%;background:rgba(217,178,106,.3);transition:.3s;cursor:pointer}
+  .points i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--or) 30%,transparent);transition:.3s;cursor:pointer}
   .points i.actif{background:var(--or);width:22px;border-radius:4px}
   .carrousel-legende{text-align:center;font-size:.8rem;color:var(--doux);margin-top:1rem;letter-spacing:.05em}
 
@@ -198,11 +203,11 @@
   .etapes svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
   .etapes .trace{fill:none;stroke:var(--or);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);transition:stroke-dashoffset 2.6s cubic-bezier(.4,0,.2,1)}
   .etapes.visible .trace{stroke-dashoffset:0}
-  .etapes .ombre-trace{fill:none;stroke:rgba(217,178,106,.12);stroke-width:2;stroke-dasharray:3 7}
+  .etapes .ombre-trace{fill:none;stroke:color-mix(in srgb,var(--or) 12%,transparent);stroke-width:2;stroke-dasharray:3 7}
   .etape{position:absolute;width:26%;text-align:center;opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
   .etapes.visible .etape{opacity:1;transform:none}
   .etapes.visible .etape:nth-of-type(2){transition-delay:.9s}.etapes.visible .etape:nth-of-type(3){transition-delay:1.7s}.etapes.visible .etape:nth-of-type(1){transition-delay:.2s}
-  .etape .num{position:absolute;font-family:'Cormorant Garamond',serif;font-size:7rem;line-height:.8;color:rgba(217,178,106,.13);font-weight:600;z-index:-1}
+  .etape .num{position:absolute;font-family:'Cormorant Garamond',serif;font-size:7rem;line-height:.8;color:color-mix(in srgb,var(--or) 13%,transparent);font-weight:600;z-index:-1}
   .etape h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:500;color:var(--or-clair);margin-bottom:.4rem}
   .etape p{font-size:.88rem;color:var(--doux);line-height:1.6}
   .etape .pastille{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--nuit);border:1.5px solid var(--or);display:grid;place-items:center;color:var(--or);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
@@ -213,7 +218,7 @@
     .carrousel .cadre{width:220px;height:320px;margin-left:-110px!important}
     .etapes{height:auto;padding-left:64px;display:flex;flex-direction:column;gap:2.6rem}
     .etapes > svg{display:none}
-    .etapes::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--or),rgba(217,178,106,.15))}
+    .etapes::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--or),color-mix(in srgb,var(--or) 15%,transparent))}
     .etape{position:relative;width:auto;left:auto!important;top:auto!important}
     .etape .pastille{left:-64px!important;top:0!important}
     .etape .num{font-size:5rem;right:0;left:auto;top:-10px;transform:none}
@@ -226,29 +231,29 @@
   .cadre:hover img,.cadre:hover video{transform:scale(1.05)}
   .cadre.cache{display:none}
   .filtres{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem;margin-top:2.2rem}
-  .filtre{background:none;border:1px solid rgba(217,178,106,.35);color:var(--doux);padding:.55rem 1.2rem;border-radius:30px;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase}
+  .filtre{background:none;border:1px solid color-mix(in srgb,var(--or) 35%,transparent);color:var(--doux);padding:.55rem 1.2rem;border-radius:30px;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase}
   .filtre.actif,.filtre:hover{background:var(--or);color:var(--nuit);border-color:var(--or)}
   .visionneuse{position:fixed;inset:0;z-index:90;background:rgba(10,4,12,.94);display:none;place-items:center;padding:4vh 4vw}
   .visionneuse.ouvert{display:grid}
-  .visionneuse img,.visionneuse video{max-width:100%;max-height:86vh;border-radius:14px;border:1px solid rgba(217,178,106,.4)}
+  .visionneuse img,.visionneuse video{max-width:100%;max-height:86vh;border-radius:14px;border:1px solid color-mix(in srgb,var(--or) 40%,transparent)}
   .visionneuse p{position:absolute;bottom:3vh;left:0;right:0;text-align:center;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--or-clair)}
   .vis-btn{position:absolute;background:none;border:none;color:var(--or-clair);font-size:2.4rem;padding:1rem;line-height:1}
   .vis-fermer{top:1vh;right:2vw}.vis-prec{left:1vw;top:50%;transform:translateY(-50%)}.vis-suiv{right:1vw;top:50%;transform:translateY(-50%)}
   .cadre .vide{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1rem;
-    background:repeating-linear-gradient(135deg,rgba(217,178,106,.05) 0 2px,transparent 2px 14px)}
+    background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--or) 5%,transparent) 0 2px,transparent 2px 14px)}
   .cadre .vide img{width:40%;height:auto;opacity:.35;margin:0 auto .8rem}
   .cadre figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.2rem .8rem;text-align:center;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;
     background:linear-gradient(0deg,rgba(20,8,24,.9),transparent);color:var(--or-clair)}
 
   /* ===== Infos ===== */
   .infos-grille{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
-  .ligne{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-bottom:1px solid rgba(217,178,106,.18);font-size:.95rem}
+  .ligne{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-bottom:1px solid color-mix(in srgb,var(--or) 18%,transparent);font-size:.95rem}
   .ligne span:first-child{color:var(--doux);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;padding-top:.2rem}
   .ligne span:last-child{text-align:right}
-  .carte-map{border-radius:999px 999px 10px 10px;overflow:hidden;height:440px;border:1px solid rgba(217,178,106,.4);background:var(--prune)}
+  .carte-map{border-radius:999px 999px 10px 10px;overflow:hidden;height:440px;border:1px solid color-mix(in srgb,var(--or) 40%,transparent);background:var(--prune)}
   .carte-map iframe{width:100%;height:100%;border:0;filter:grayscale(.6) sepia(.25) hue-rotate(240deg) brightness(.85)}
 
-  footer{border-top:1px solid rgba(217,178,106,.15);padding:4rem 0 2rem;text-align:center}
+  footer{border-top:1px solid color-mix(in srgb,var(--or) 15%,transparent);padding:4rem 0 2rem;text-align:center}
   footer img{width:70px;margin:0 auto 1rem}
   footer .nom{font-family:'Cormorant Garamond',serif;letter-spacing:.35em;text-transform:uppercase;font-size:1.3rem}
   footer .script{font-size:1.7rem;display:block;margin:.3rem 0 1.5rem}
@@ -409,14 +414,16 @@
 </section>
 
 <!-- ===== Bienvenue ===== -->
+<div class="annonce" id="annonce" hidden><span id="annonce-texte"></span></div>
+
 <section class="section" id="bienvenue">
   <div class="conteneur bienvenue-grille">
     <div class="medaillon apparait"><img src="images/logo-or.png" alt=""></div>
     <div class="bienvenue apparait">
       <span class="surtitre">Salon de coiffure · Hann Maristes 1</span>
       <h2 class="titre titre-nom"><span class="petit">Bienvenue chez</span><span class="nom">Nadrey Divine Beauty</span></h2>
-      <p>Bienvenue dans notre nouvel espace beauté, à côté de la Pharmacie Radja, derrière la Grande Mosquée de Hann Maristes 1. Ici, chaque cliente est reçue comme une reine.</p>
-      <p>Tresses, twists, locks, coiffures de cérémonie ou onglerie : nous prenons le temps de vous écouter, de vous conseiller et de créer la coiffure qui vous ressemble, avec des mèches et des produits choisis avec soin.</p>
+      <p data-txt="bienvenue1">Bienvenue dans notre nouvel espace beauté, à côté de la Pharmacie Radja, derrière la Grande Mosquée de Hann Maristes 1. Ici, chaque cliente est reçue comme une reine.</p>
+      <p data-txt="bienvenue2">Tresses, twists, locks, coiffures de cérémonie ou onglerie : nous prenons le temps de vous écouter, de vous conseiller et de créer la coiffure qui vous ressemble, avec des mèches et des produits choisis avec soin.</p>
       <span class="script signature">L'équipe Nadrey</span><br>
       <a href="#prestations" class="btn">Prendre rendez-vous</a>
     </div>
@@ -429,23 +436,23 @@
     <div class="entete apparait">
       <span class="surtitre">L'équipe</span>
       <h2 class="titre">Des mains expertes,<br>un cœur passionné</h2>
-      <p>Derrière chaque coiffure et chaque pose d'ongles, il y a une équipe de professionnelles passionnées, attentives à chaque détail. Chez Nadrey, on prend le temps : de vous écouter, de vous conseiller et de prendre soin de vos cheveux comme de vos mains.</p>
+      <p data-txt="equipe">Derrière chaque coiffure et chaque pose d'ongles, il y a une équipe de professionnelles passionnées, attentives à chaque détail. Chez Nadrey, on prend le temps : de vous écouter, de vous conseiller et de prendre soin de vos cheveux comme de vos mains.</p>
     </div>
     <div class="equipe-grille">
       <article class="metier apparait">
-        <div class="metier-photo"><img src="images/galerie/locks-1.jpg" alt="Locks ombrées réalisées par l'équipe Nadrey" loading="lazy"></div>
+        <div class="metier-photo"><img data-equipe="0" src="images/galerie/locks-1.jpg" alt="Locks ombrées réalisées par l'équipe Nadrey" loading="lazy"></div>
         <span class="role">Tresses · Twist · Locks</span>
         <h3>Les coiffeuses</h3>
         <p>Tresses, twists, départ et entretien de locks : un travail précis et durable, adapté à la nature de vos cheveux.</p>
       </article>
       <article class="metier apparait">
-        <div class="metier-photo"><img src="images/galerie/ongles-5.jpg" alt="Ongles French blanc et or avec fleurs, réalisés par l'équipe Nadrey" loading="lazy"></div>
+        <div class="metier-photo"><img data-equipe="1" src="images/galerie/ongles-5.jpg" alt="Ongles French blanc et or avec fleurs, réalisés par l'équipe Nadrey" loading="lazy"></div>
         <span class="role">Onglerie · Nail art</span>
         <h3>Les expertes ongles</h3>
         <p>Pose gel, capsules, French et nail art sur mesure : des ongles élégants, avec une finition soignée jusqu'au moindre détail.</p>
       </article>
       <article class="metier apparait">
-        <div class="metier-photo"><img src="images/galerie/ceremonie-1.jpg" alt="Coiffure de cérémonie réalisée par l'équipe Nadrey" loading="lazy"></div>
+        <div class="metier-photo"><img data-equipe="2" src="images/galerie/ceremonie-1.jpg" alt="Coiffure de cérémonie réalisée par l'équipe Nadrey" loading="lazy"></div>
         <span class="role">Coiffures cérémonie</span>
         <h3>Les mises en beauté</h3>
         <p>Mariages, baptêmes, fêtes : chignons et coiffures de cérémonie pour être la plus belle le jour J.</p>
@@ -458,7 +465,7 @@
       <div class="valeur"><b>Accueil</b><span>Comme une reine</span></div>
     </div>
     <div class="citation apparait">
-      <span class="script">« Chaque cliente mérite de repartir en se sentant reine. »</span>
+      <span class="script" data-txt="citation">« Chaque cliente mérite de repartir en se sentant reine. »</span>
       <small>L'équipe Nadrey Divine Beauty</small>
     </div>
   </div>
@@ -470,7 +477,7 @@
     <div class="entete apparait">
       <span class="surtitre">Nos prestations</span>
       <h2 class="titre">Le distributeur de beauté</h2>
-      <p>Choisissez vos prestations dans le distributeur : touchez une case ou tapez son code (par exemple <b style="color:var(--or-clair)">E3</b> pour une French manucure). Ensuite, cliquez sur le fauteuil pour réserver. Tarifs sur demande, selon la longueur et le modèle.</p>
+      <p>Choisissez vos prestations dans le distributeur : touchez une case ou tapez son code (par exemple <b style="color:var(--or-clair)">E3</b> pour une French manucure). Ensuite, cliquez sur le fauteuil pour réserver. <span data-txt="tarifs">Tarifs sur demande, selon la longueur et le modèle.</span></p>
     </div>
 
     <div class="scene">
@@ -576,6 +583,7 @@
     <div class="apparait">
       <span class="surtitre">Nous trouver</span>
       <h2 class="titre">Le salon</h2>
+      <div id="infos-lignes">
       <div class="ligne"><span>Adresse</span><span>À côté de la Pharmacie Radja,<br>derrière la Grande Mosquée,<br>non loin de l'école japonaise,<br>Hann Maristes 1 — Dakar</span></div>
       <div class="ligne"><span>WhatsApp</span><span><a href="#" id="lien-tel">+221 78 444 52 03</a></span></div>
       <div class="ligne"><span>E-mail</span><span><a href="mailto:nadegevah93@gmail.com">nadegevah93@gmail.com</a></span></div>
@@ -584,10 +592,11 @@
       <div class="ligne"><span>Dimanche</span><span>Sur rendez-vous</span></div>
       <div class="ligne"><span>Instagram</span><span><a href="https://www.instagram.com/nadrey_beauty/" target="_blank" rel="noopener">@nadrey_beauty</a></span></div>
       <div class="ligne"><span>TikTok</span><span><a href="https://www.tiktok.com/@nadreybeauty" target="_blank" rel="noopener">@nadreybeauty</a></span></div>
+      </div>
       <div style="margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap">
         <a href="#prestations" class="btn btn-plein">Réserver</a>
         <a href="#" class="btn" id="lien-wa">Écrire sur WhatsApp</a>
-        <a href="https://maps.app.goo.gl/3JLXkjexiAr4Zf6s6" class="btn" target="_blank" rel="noopener">Itinéraire</a>
+        <a href="https://maps.app.goo.gl/3JLXkjexiAr4Zf6s6" id="lien-maps" class="btn" target="_blank" rel="noopener">Itinéraire</a>
       </div>
     </div>
     <div class="carte-map apparait">
@@ -601,7 +610,7 @@
     <img src="images/logo-or.png" alt="">
     <div class="nom">Nadrey Divine Beauty</div>
     <span class="script">Votre beauté, notre passion !</span>
-    <div class="reseaux"><a href="https://www.instagram.com/nadrey_beauty/" target="_blank" rel="noopener">Instagram · @nadrey_beauty</a><a href="https://www.tiktok.com/@nadreybeauty" target="_blank" rel="noopener">TikTok · @nadreybeauty</a><a href="https://maps.app.goo.gl/3JLXkjexiAr4Zf6s6" target="_blank" rel="noopener">Google Maps</a></div>
+    <div class="reseaux" id="pied-reseaux"><a href="https://www.instagram.com/nadrey_beauty/" target="_blank" rel="noopener">Instagram · @nadrey_beauty</a><a href="https://www.tiktok.com/@nadreybeauty" target="_blank" rel="noopener">TikTok · @nadreybeauty</a><a href="https://maps.app.goo.gl/3JLXkjexiAr4Zf6s6" target="_blank" rel="noopener">Google Maps</a></div>
     <small>© <span id="annee"></span> Nadrey Divine Beauty · Hann Maristes 1, Dakar</small>
   </div>
 </footer>
@@ -664,27 +673,54 @@
 </button>
 
 <script>
-  // Numéro WhatsApp du salon (format international, sans + ni espaces)
-  const NUMERO_WHATSAPP = "221784445203";
-
-  // Catégories du salon (lettre du distributeur, nom, photo)
-  const CATEGORIES = [["A","Tresses","tresses"],["B","Twist","twist"],["C","Locks","locks"],["D","Coiffures cérémonie","ceremonie"],["E","Onglerie","onglerie"]];
-  // Prestations du distributeur : [code, nom, catégorie, couleur de l'objet]
-  const PRESTATIONS = [
-    ["A1","Box braids","Tresses","#5a1b73"],["A2","Knotless braids","Tresses","#6f2a8a"],["A3","Nattes collées","Tresses","#843a9f"],["A4","Cornrows stylisés","Tresses","#9a4fb3"],
-    ["B1","Twists","Twist","#3d0f52"],["B2","Passion twists","Twist","#4b1663"],["B3","Vanilles","Twist","#5e2475"],["B4","Mini twists","Twist","#7a3a90"],
-    ["C1","Départ de locks","Locks","#b5651d"],["C2","Retwist / entretien","Locks","#c97a2b"],["C3","Coiffage de locks","Locks","#d98c35"],["C4","Coloration locks","Locks","#e09a45"],
-    ["D1","Chignon","Coiffures cérémonie","#3a2318"],["D2","Coiffure de mariée","Coiffures cérémonie","#4a2c1d"],["D3","Coiffure lisse / wave","Coiffures cérémonie","#2c1a12"],["D4","Pose de perruque","Coiffures cérémonie","#5a3522"],
-    ["E1","Pose gel","Onglerie","#c2185b"],["E2","Capsules","Onglerie","#d4607f"],["E3","French manucure","Onglerie","#e8a0b4"],["E4","Nail art","Onglerie","#9c1d3c"]
-  ];
-  // Galerie : [fichier, légende, catégorie, vidéo ?]
-  const GALERIE = [
-    ["ongles-2","Onglerie","onglerie"],["locks-1","Locks","locks"],["ongles-4","Onglerie","onglerie"],["ceremonie-1","Coiffure cérémonie","ceremonie"],
-    ["ongles-1","Onglerie","onglerie"],["ongles-5","Onglerie","onglerie"],["ongles-3","Onglerie","onglerie"],["ongles-7","Onglerie","onglerie"],
-    ["ongles-6","Onglerie","onglerie"]
-  ];
-
+(async () => {
   const $ = id => document.getElementById(id);
+  // Les contenus modifiables (couleurs, prix, photos, horaires…) sont dans donnees.json,
+  // modifié depuis l'espace admin (admin.html). Valeurs de secours si le fichier est introuvable :
+  const DEFAUTS = {"couleurs": {"nuit": "#140818", "prune": "#24102c", "prune2": "#341a3f", "violet": "#5a1b73", "or": "#d9b26a", "orClair": "#f3dca4", "creme": "#f7efe4"}, "annonce": {"active": false, "texte": "✨ Offre d'ouverture : -10 % sur votre première pose d'ongles !"}, "contact": {"whatsapp": "221784445203", "telephone": "+221 78 444 52 03", "email": "nadegevah93@gmail.com", "adresse": "À côté de la Pharmacie Radja,\nderrière la Grande Mosquée,\nnon loin de l'école japonaise,\nHann Maristes 1 — Dakar", "instagram": "nadrey_beauty", "tiktok": "nadreybeauty", "facebook": "", "maps": "https://maps.app.goo.gl/3JLXkjexiAr4Zf6s6"}, "horaires": [{"jour": "Lun – Ven", "heures": "9h – 20h"}, {"jour": "Samedi", "heures": "9h – 21h"}, {"jour": "Dimanche", "heures": "Sur rendez-vous"}], "textes": {"bienvenue1": "Bienvenue dans notre nouvel espace beauté, à côté de la Pharmacie Radja, derrière la Grande Mosquée de Hann Maristes 1. Ici, chaque cliente est reçue comme une reine.", "bienvenue2": "Tresses, twists, locks, coiffures de cérémonie ou onglerie : nous prenons le temps de vous écouter, de vous conseiller et de créer la coiffure qui vous ressemble, avec des mèches et des produits choisis avec soin.", "equipe": "Derrière chaque coiffure et chaque pose d'ongles, il y a une équipe de professionnelles passionnées, attentives à chaque détail. Chez Nadrey, on prend le temps : de vous écouter, de vous conseiller et de prendre soin de vos cheveux comme de vos mains.", "citation": "« Chaque cliente mérite de repartir en se sentant reine. »", "tarifs": "Tarifs indicatifs, selon la longueur et le modèle."}, "afficherPrix": true, "prestations": [{"code": "A1", "nom": "Box braids", "cat": "Tresses", "couleur": "#5a1b73", "prix": ""}, {"code": "A2", "nom": "Knotless braids", "cat": "Tresses", "couleur": "#6f2a8a", "prix": ""}, {"code": "A3", "nom": "Nattes collées", "cat": "Tresses", "couleur": "#843a9f", "prix": ""}, {"code": "A4", "nom": "Cornrows stylisés", "cat": "Tresses", "couleur": "#9a4fb3", "prix": ""}, {"code": "B1", "nom": "Twists", "cat": "Twist", "couleur": "#3d0f52", "prix": ""}, {"code": "B2", "nom": "Passion twists", "cat": "Twist", "couleur": "#4b1663", "prix": ""}, {"code": "B3", "nom": "Vanilles", "cat": "Twist", "couleur": "#5e2475", "prix": ""}, {"code": "B4", "nom": "Mini twists", "cat": "Twist", "couleur": "#7a3a90", "prix": ""}, {"code": "C1", "nom": "Départ de locks", "cat": "Locks", "couleur": "#b5651d", "prix": ""}, {"code": "C2", "nom": "Retwist / entretien", "cat": "Locks", "couleur": "#c97a2b", "prix": ""}, {"code": "C3", "nom": "Coiffage de locks", "cat": "Locks", "couleur": "#d98c35", "prix": ""}, {"code": "C4", "nom": "Coloration locks", "cat": "Locks", "couleur": "#e09a45", "prix": ""}, {"code": "D1", "nom": "Chignon", "cat": "Coiffures cérémonie", "couleur": "#3a2318", "prix": ""}, {"code": "D2", "nom": "Coiffure de mariée", "cat": "Coiffures cérémonie", "couleur": "#4a2c1d", "prix": ""}, {"code": "D3", "nom": "Coiffure lisse / wave", "cat": "Coiffures cérémonie", "couleur": "#2c1a12", "prix": ""}, {"code": "D4", "nom": "Pose de perruque", "cat": "Coiffures cérémonie", "couleur": "#5a3522", "prix": ""}, {"code": "E1", "nom": "Pose gel", "cat": "Onglerie", "couleur": "#c2185b", "prix": ""}, {"code": "E2", "nom": "Capsules", "cat": "Onglerie", "couleur": "#d4607f", "prix": ""}, {"code": "E3", "nom": "French manucure", "cat": "Onglerie", "couleur": "#e8a0b4", "prix": ""}, {"code": "E4", "nom": "Nail art", "cat": "Onglerie", "couleur": "#9c1d3c", "prix": ""}], "galerie": [{"fichier": "images/galerie/ongles-2.jpg", "legende": "Onglerie", "cat": "onglerie"}, {"fichier": "images/galerie/locks-1.jpg", "legende": "Locks", "cat": "locks"}, {"fichier": "images/galerie/ongles-4.jpg", "legende": "Onglerie", "cat": "onglerie"}, {"fichier": "images/galerie/ceremonie-1.jpg", "legende": "Coiffure cérémonie", "cat": "ceremonie"}, {"fichier": "images/galerie/ongles-1.jpg", "legende": "Onglerie", "cat": "onglerie"}, {"fichier": "images/galerie/ongles-5.jpg", "legende": "Onglerie", "cat": "onglerie"}, {"fichier": "images/galerie/ongles-3.jpg", "legende": "Onglerie", "cat": "onglerie"}, {"fichier": "images/galerie/ongles-7.jpg", "legende": "Onglerie", "cat": "onglerie"}, {"fichier": "images/galerie/ongles-6.jpg", "legende": "Onglerie", "cat": "onglerie"}], "equipe": ["images/galerie/locks-1.jpg", "images/galerie/ongles-5.jpg", "images/galerie/ceremonie-1.jpg"]};
+  async function chargerDonnees(){
+    if (new URLSearchParams(location.search).has('apercu')) {
+      try { const d = JSON.parse(localStorage.getItem('nadreyApercu')); if (d) return d; } catch (e) {}
+    }
+    try { const r = await fetch('donnees.json?v=' + Date.now(), {cache:'no-store'}); if (r.ok) return await r.json(); } catch (e) {}
+    return DEFAUTS;
+  }
+  const D = await chargerDonnees();
+  const echap = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // Numéro WhatsApp du salon (format international, sans + ni espaces)
+  const NUMERO_WHATSAPP = (D.contact.whatsapp || DEFAUTS.contact.whatsapp).replace(/\D/g, '');
+  // Catégories du salon (lettre du distributeur, nom)
+  const CATEGORIES = [["A","Tresses","tresses"],["B","Twist","twist"],["C","Locks","locks"],["D","Coiffures cérémonie","ceremonie"],["E","Onglerie","onglerie"]];
+  // Prestations du distributeur : [code, nom, catégorie, couleur de l'objet, prix]
+  const PRESTATIONS = D.prestations.map(p => [p.code, p.nom, p.cat, p.couleur, D.afficherPrix ? (p.prix || '').trim() : '']);
+  // Galerie : [chemin de la photo, légende, catégorie]
+  const GALERIE = D.galerie.map(g => [g.fichier, g.legende, g.cat]);
+
+  // --- Application des contenus
+  (function appliquer(){
+    const r = document.documentElement.style, c = D.couleurs || {};
+    [['nuit','--nuit'],['prune','--prune'],['prune2','--prune-2'],['violet','--violet'],['or','--or'],['orClair','--or-clair'],['creme','--creme']]
+      .forEach(([k, v]) => c[k] && r.setProperty(v, c[k]));
+    document.querySelectorAll('[data-txt]').forEach(e => { const t = (D.textes || {})[e.dataset.txt]; if (t != null && t !== '') e.textContent = t; });
+    if (!PRESTATIONS.some(p => p[4])) { const t = document.querySelector('[data-txt="tarifs"]'); if (t) t.textContent = "Tarifs sur demande, selon la longueur et le modèle."; }
+    (D.equipe || []).forEach((src, i) => { const im = document.querySelector(`[data-equipe="${i}"]`); if (im && src) im.src = src; });
+    if (D.annonce && D.annonce.active && D.annonce.texte) { $('annonce-texte').textContent = D.annonce.texte; $('annonce').hidden = false; }
+    const k = D.contact, ig = (k.instagram || '').replace(/^@/, ''), tt = (k.tiktok || '').replace(/^@/, '');
+    const lien = (u, t) => `<a href="${echap(u)}" target="_blank" rel="noopener">${echap(t)}</a>`;
+    let h = `<div class="ligne"><span>Adresse</span><span>${echap(k.adresse).replace(/\n/g, '<br>')}</span></div>`
+      + `<div class="ligne"><span>WhatsApp</span><span><a href="#" id="lien-tel">${echap(k.telephone)}</a></span></div>`
+      + (k.email ? `<div class="ligne"><span>E-mail</span><span><a href="mailto:${echap(k.email)}">${echap(k.email)}</a></span></div>` : '')
+      + (D.horaires || []).map(o => `<div class="ligne"><span>${echap(o.jour)}</span><span>${echap(o.heures)}</span></div>`).join('')
+      + (ig ? `<div class="ligne"><span>Instagram</span><span>${lien('https://www.instagram.com/' + ig + '/', '@' + ig)}</span></div>` : '')
+      + (tt ? `<div class="ligne"><span>TikTok</span><span>${lien('https://www.tiktok.com/@' + tt, '@' + tt)}</span></div>` : '')
+      + (k.facebook ? `<div class="ligne"><span>Facebook</span><span>${lien(k.facebook, 'Notre page')}</span></div>` : '');
+    $('infos-lignes').innerHTML = h;
+    if (k.maps) $('lien-maps').href = k.maps;
+    $('pied-reseaux').innerHTML = [ig && lien('https://www.instagram.com/' + ig + '/', 'Instagram · @' + ig), tt && lien('https://www.tiktok.com/@' + tt, 'TikTok · @' + tt),
+      k.facebook && lien(k.facebook, 'Facebook'), k.maps && lien(k.maps, 'Google Maps')].filter(Boolean).join('');
+  })();
+
   const lienWa = t => `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(t)}`;
   $('lien-wa').href = lienWa("Bonjour Nadrey Divine Beauty, je souhaite prendre rendez-vous.");
 
@@ -758,10 +794,10 @@
   CATEGORIES.forEach(([l, nomCat, photo]) => {
     const et = document.createElement('div'); et.className = 'etagere';
     et.innerHTML = `<div class="etagere-tete"><span class="bulle">${l}</span>${nomCat}</div>`;
-    PRESTATIONS.filter(p => p[0][0] === l).forEach(([code, nom, cat, coul]) => {
+    PRESTATIONS.filter(p => p[0][0] === l).forEach(([code, nom, cat, coul, prix]) => {
       const b = document.createElement('button');
       b.className = 'case'; b.dataset.code = code;
-      b.innerHTML = `${objet(cat, coul, code)}<div class="ressort"></div><span class="case-nom">${nom}</span><span class="case-code">${code}</span>`;
+      b.innerHTML = `${objet(cat, coul, code)}<div class="ressort"></div><span class="case-nom">${echap(nom)}${prix ? `<span class="case-prix">${echap(prix)}</span>` : ""}</span><span class="case-code">${code}</span>`;
       b.addEventListener('click', () => choisir(code));
       et.appendChild(b);
     });
@@ -805,8 +841,8 @@
     $('barre').innerHTML = n ? `${n} prestation${n>1?'s':''} choisie${n>1?'s':''} · tarifs confirmés au salon<div><i style="width:${Math.min(100,n*34)}%"></i></div>`
                              : `Choisissez vos prestations dans le distributeur<div><i style="width:0"></i></div>`;
     $('articles').innerHTML = n ? [...selection].map(code => {
-      const [, nom, cat, coul] = PRESTATIONS.find(p => p[0] === code);
-      return `<div class="article">${objet(cat, coul, "p" + code)}<div><b>${nom}</b><small>${code} · ${cat}</small></div><button data-retire="${code}" aria-label="Retirer">−</button></div>`;
+      const [, nom, cat, coul, prix] = PRESTATIONS.find(p => p[0] === code);
+      return `<div class="article">${objet(cat, coul, "p" + code)}<div><b>${nom}</b><small>${code} · ${cat}${prix ? ` · <i>${echap(prix)}</i>` : ''}</small></div><button data-retire="${code}" aria-label="Retirer">−</button></div>`;
     }).join('') : `<p class="vide-panier">Votre sélection est vide.<br>Vous pouvez aussi réserver directement et préciser votre envie ci-dessous.</p>`;
     vitrine.querySelectorAll('.case').forEach(c => c.classList.toggle('active', selection.has(c.dataset.code)));
   }
@@ -826,7 +862,7 @@
     e.preventDefault();
     const v = id => $(id).value.trim();
     const date = new Date(v('date') + 'T00:00').toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
-    const liste = [...selection].map(c => "  – " + PRESTATIONS.find(p => p[0] === c)[1]).join("\n") || "  – À définir ensemble";
+    const liste = [...selection].map(c => { const p = PRESTATIONS.find(p => p[0] === c); return "  – " + p[1] + (p[4] ? " (" + p[4] + ")" : ""); }).join("\n") || "  – À définir ensemble";
     const texte = `Bonjour Nadrey Divine Beauty 👑\nJe souhaite réserver un fauteuil :\n${liste}\n• Nom : ${v('nom')}\n• Téléphone : ${v('tel')}\n• Date : ${date} à ${v('heure')}` + (v('message') ? `\n• Précisions : ${v('message')}` : '');
     window.open(lienWa(texte), '_blank');
   });
@@ -841,12 +877,12 @@
 
   // --- Galerie, filtres et visionneuse
   const grille = $('galerie-grille');
-  GALERIE.forEach(([f, leg, cat, video], i) => {
+  GALERIE.forEach(([f, leg, cat], i) => { const video = /\.mp4$/i.test(f);
     const fig = document.createElement('figure');
     fig.className = 'cadre'; fig.dataset.cat = cat; fig.dataset.i = i;
     fig.innerHTML = (video
-      ? `<video src="images/galerie/${f}.mp4" poster="images/galerie/${f}.jpg" muted loop playsinline autoplay></video>`
-      : `<img src="images/galerie/${f}.jpg" alt="${leg} — réalisation Nadrey Divine Beauty" loading="lazy">`) + `<figcaption>${leg}</figcaption>`;
+      ? `<video src="${f}" muted loop playsinline autoplay></video>`
+      : `<img src="${f}" alt="${echap(leg)} — réalisation Nadrey Divine Beauty" loading="lazy">`) + `<figcaption>${echap(leg)}</figcaption>`;
     fig.addEventListener('click', () => { if (glisse) return; const v = visibles(), k = v.indexOf(i); if (k !== pos) { pos = k; placer(); } else voir(i); });
     grille.appendChild(fig);
   });
@@ -896,8 +932,8 @@
   const visibles = () => [...grille.querySelectorAll('.cadre:not(.cache)')].map(f => +f.dataset.i);
   function voir(i){
     courant = i;
-    const [f, leg, , video] = GALERIE[i];
-    $('vis-media').innerHTML = video ? `<video src="images/galerie/${f}.mp4" autoplay loop muted playsinline controls></video>` : `<img src="images/galerie/${f}.jpg" alt="${leg}">`;
+    const [f, leg] = GALERIE[i], video = /\.mp4$/i.test(f);
+    $('vis-media').innerHTML = video ? `<video src="${f}" autoplay loop muted playsinline controls></video>` : `<img src="${f}" alt="${echap(leg)}">`;
     $('vis-legende').textContent = leg;
     $('visionneuse').classList.add('ouvert');
   }
@@ -916,6 +952,7 @@
   document.querySelectorAll('.apparait, #etapes-trace').forEach(el => obs.observe(el));
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('hero-video').pause();
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace admin · Nadrey Divine Beauty</title>
+<link rel="icon" href="images/logo-or.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--nuit:#140818;--prune:#24102c;--prune-2:#341a3f;--violet:#5a1b73;--or:#d9b26a;--or-clair:#f3dca4;--creme:#f7efe4;--texte:#efe6ee;--doux:#b9a7be;--ok:#25d366;--err:#ff6b6b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Jost',sans-serif;font-weight:300;background:var(--nuit);color:var(--texte);min-height:100vh;line-height:1.5}
+  h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:.06em}
+  button,input,select,textarea{font:inherit;color:inherit}
+  a{color:var(--or-clair)}
+  .ecran-connexion{max-width:460px;margin:0 auto;padding:60px 22px;text-align:center}
+  .ecran-connexion img{width:92px;margin:0 auto 18px;display:block}
+  .ecran-connexion h1{font-size:2rem;margin-bottom:6px}
+  .ecran-connexion p{color:var(--doux);font-size:.95rem}
+  .aide{text-align:left;background:var(--prune);border:1px solid rgba(217,178,106,.25);border-radius:14px;padding:16px 18px;margin:22px 0;font-size:.88rem;color:var(--doux)}
+  .aide summary{cursor:pointer;color:var(--or-clair)}
+  .aide ol{margin:10px 0 0 18px}.aide li{margin:5px 0}
+  input[type=text],input[type=password],input[type=email],input[type=url],input:not([type]),textarea,select{width:100%;background:#1d0d22;border:1px solid rgba(217,178,106,.3);border-radius:10px;padding:11px 13px;outline:none;transition:border-color .2s}
+  input:focus,textarea:focus,select:focus{border-color:var(--or)}
+  textarea{min-height:96px;resize:vertical}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--or);background:none;color:var(--or-clair);padding:10px 18px;border-radius:30px;cursor:pointer;font-size:.88rem;letter-spacing:.04em;transition:.2s}
+  .btn:hover{background:rgba(217,178,106,.12)}
+  .btn.plein{background:var(--or);color:var(--nuit);font-weight:500}
+  .btn.plein:hover{background:var(--or-clair)}
+  .btn.petit{padding:6px 12px;font-size:.78rem}
+  .btn.danger{border-color:rgba(255,107,107,.5);color:#ffb3b3}
+  .btn:disabled{opacity:.5;cursor:wait}
+  .msg{margin-top:14px;font-size:.9rem;min-height:1.4em}
+  .msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(20,8,24,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(217,178,106,.2)}
+  .barre{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 18px}
+  .barre img{width:38px}
+  .barre h1{font-size:1.25rem;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .onglets{max-width:1100px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:0 18px 10px;scrollbar-width:none}
+  .onglet{flex:none;border:1px solid rgba(217,178,106,.25);background:none;padding:8px 14px;border-radius:30px;font-size:.82rem;color:var(--doux);cursor:pointer}
+  .onglet.actif{background:var(--or);border-color:var(--or);color:var(--nuit);font-weight:500}
+  main{max-width:1100px;margin:auto;padding:22px 18px 140px}
+  .panneau{display:none}.panneau.actif{display:block}
+  .carte{background:var(--prune);border:1px solid rgba(217,178,106,.18);border-radius:16px;padding:20px;margin-bottom:18px}
+  .carte h2{font-size:1.5rem;margin-bottom:4px;color:var(--or-clair)}
+  .carte>p.note{color:var(--doux);font-size:.88rem;margin-bottom:16px}
+  label.champ{display:block;margin-bottom:14px}
+  label.champ span{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--doux);margin-bottom:6px}
+  .grille2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  @media (max-width:640px){.grille2{grid-template-columns:1fr}}
+
+  /* Couleurs */
+  .couleurs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .couleur{display:flex;align-items:center;gap:12px;background:#1d0d22;border:1px solid rgba(217,178,106,.2);border-radius:12px;padding:10px 12px}
+  .couleur input[type=color]{width:46px;height:46px;border:none;background:none;padding:0;cursor:pointer;flex:none}
+  .couleur b{display:block;font-weight:400}.couleur small{color:var(--doux);font-size:.75rem}
+  .themes{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .theme{display:flex;align-items:center;gap:8px;border:1px solid rgba(217,178,106,.3);border-radius:30px;padding:6px 14px 6px 6px;background:none;cursor:pointer;font-size:.84rem}
+  .theme i{display:flex}.theme i span{width:18px;height:18px;border-radius:50%;margin-right:-5px;border:2px solid var(--prune)}
+  .apercu-couleurs{margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+  .apercu-couleurs .ac-haut{padding:22px;text-align:center}
+  .apercu-couleurs .ac-haut h3{font-size:1.6rem;letter-spacing:.2em;text-transform:uppercase}
+  .apercu-couleurs .ac-bas{padding:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  .apercu-couleurs .ac-bas span{padding:8px 16px;border-radius:30px;font-size:.8rem}
+
+  /* Prestations */
+  .categorie{margin-bottom:22px}
+  .categorie h3{font-size:1.3rem;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .categorie h3 .lettre{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--violet);border:1.5px solid var(--or);color:var(--or-clair);font-size:1rem}
+  .presta{display:grid;grid-template-columns:44px 1fr 150px 44px 40px;gap:8px;align-items:center;margin-bottom:8px}
+  .presta .code{font-size:.8rem;color:var(--or);text-align:center;font-weight:500}
+  .presta input[type=color]{width:40px;height:40px;border:none;background:none;padding:0;cursor:pointer}
+  .ico{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,107,107,.4);background:none;color:#ffb3b3;cursor:pointer;font-size:1.1rem;flex:none}
+  @media (max-width:640px){.presta{grid-template-columns:36px 1fr 40px 36px;grid-template-areas:"c n co x" ". p p p"}.presta .code{grid-area:c}.presta .nom{grid-area:n}.presta .prix{grid-area:p}.presta input[type=color]{grid-area:co}.presta .ico{grid-area:x;width:36px;height:36px}}
+  .bascule{display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:16px}
+  .bascule input{width:22px;height:22px;accent-color:var(--or)}
+
+  /* Galerie */
+  .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+  .photo{background:#1d0d22;border:1px solid rgba(217,178,106,.2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .photo .img{aspect-ratio:3/4;background:#000 center/cover no-repeat;position:relative}
+  .photo .img .nouveau{position:absolute;top:8px;left:8px;background:var(--or);color:var(--nuit);font-size:.66rem;padding:2px 8px;border-radius:20px;font-weight:500}
+  .photo .corps{padding:8px;display:flex;flex-direction:column;gap:6px}
+  .photo input,.photo select{padding:7px 9px;font-size:.82rem}
+  .photo .actions{display:flex;gap:4px;justify-content:space-between}
+  .photo .actions button{flex:1;border:1px solid rgba(217,178,106,.25);background:none;border-radius:8px;padding:5px;cursor:pointer;color:var(--or-clair)}
+  .photo .actions button.sup{color:#ffb3b3;border-color:rgba(255,107,107,.35)}
+  .depot{border:1.5px dashed rgba(217,178,106,.5);border-radius:14px;padding:26px;text-align:center;cursor:pointer;margin-bottom:18px;transition:.2s;display:block}
+  .depot:hover,.depot.survol{background:rgba(217,178,106,.08)}
+  .depot b{display:block;color:var(--or-clair);font-weight:400;font-size:1.05rem}
+  .depot small{color:var(--doux)}
+  .equipe-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .equipe-photos .img{aspect-ratio:3/4;border-radius:90px 90px 10px 10px;background:#000 center/cover;border:1px solid rgba(217,178,106,.4);margin-bottom:8px}
+  .equipe-photos select{font-size:.8rem;padding:7px}
+
+  /* Horaires */
+  .horaire{display:grid;grid-template-columns:1fr 1fr 40px;gap:8px;margin-bottom:8px}
+
+  .pied{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(20,8,24,.97);border-top:1px solid rgba(217,178,106,.25);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+  .pied .contenu{max-width:1100px;margin:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pied .etat{flex:1;min-width:180px;font-size:.86rem;color:var(--doux)}
+  .pied .etat.modifie{color:var(--or-clair)}
+  .pied .etat.ok{color:var(--ok)}.pied .etat.err{color:var(--err)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- ===== Connexion ===== -->
+<section class="ecran-connexion" id="connexion">
+  <img src="images/logo-or.png" alt="">
+  <h1>Espace admin</h1>
+  <p>Nadrey Divine Beauty</p>
+  <div class="aide">
+    <p style="color:var(--texte);margin-bottom:8px">Pour modifier le site, il faut une <b>clé d'accès GitHub</b> (là où le site est enregistré). Elle reste uniquement sur cet appareil.</p>
+    <details>
+      <summary>Comment obtenir ma clé ? (une seule fois)</summary>
+      <ol>
+        <li>Connectez-vous à GitHub puis ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">cette page</a>.</li>
+        <li>Nom : « Admin site Nadrey ». Expiration : 1 an (ou plus).</li>
+        <li><b>Repository access</b> → <i>Only select repositories</i> → choisissez <b>nadreydivinebeauty</b>.</li>
+        <li><b>Permissions</b> → <i>Repository permissions</i> → <b>Contents</b> → <i>Read and write</i>.</li>
+        <li>Cliquez sur <b>Generate token</b>, copiez la clé (elle commence par <code>github_pat_</code>) et collez-la ci-dessous.</li>
+      </ol>
+      <p style="margin-top:8px">Ne communiquez jamais cette clé à personne : elle permet de modifier le site.</p>
+    </details>
+  </div>
+  <form id="form-connexion">
+    <input type="password" id="jeton" placeholder="Collez votre clé GitHub ici" autocomplete="off" required>
+    <button class="btn plein" style="width:100%;margin-top:12px" id="btn-connexion">Se connecter</button>
+  </form>
+  <p class="msg" id="msg-connexion"></p>
+</section>
+
+<!-- ===== Application ===== -->
+<div id="appli" hidden>
+  <header>
+    <div class="barre">
+      <img src="images/logo-or.png" alt="">
+      <h1>Admin · Nadrey Divine Beauty</h1>
+      <a class="btn petit" href="./" target="_blank" rel="noopener">Voir le site</a>
+      <button class="btn petit" id="deconnexion">Déconnexion</button>
+    </div>
+    <nav class="onglets" id="onglets">
+      <button class="onglet actif" data-p="galerie">🖼️ Photos</button>
+      <button class="onglet" data-p="prestations">💅 Prestations &amp; prix</button>
+      <button class="onglet" data-p="couleurs">🎨 Couleurs</button>
+      <button class="onglet" data-p="infos">📍 Infos &amp; horaires</button>
+      <button class="onglet" data-p="textes">✍️ Textes &amp; annonce</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Photos -->
+    <section class="panneau actif" id="p-galerie">
+      <div class="carte">
+        <h2>Galerie « Nos réalisations »</h2>
+        <p class="note">Ajoutez vos nouvelles photos, changez leur légende ou leur catégorie, réordonnez-les avec les flèches. Les photos sont automatiquement allégées avant l'envoi.</p>
+        <label class="depot" id="depot">
+          <input type="file" id="fichiers" accept="image/*" multiple hidden>
+          <b>＋ Ajouter des photos</b>
+          <small>Touchez ici pour choisir dans votre téléphone (ou glissez-déposez)</small>
+        </label>
+        <div class="photos" id="photos"></div>
+      </div>
+      <div class="carte">
+        <h2>Photos de la section « L'équipe »</h2>
+        <p class="note">Choisissez la photo affichée dans chacune des trois arches.</p>
+        <div class="equipe-photos" id="equipe-photos"></div>
+      </div>
+    </section>
+
+    <!-- Prestations -->
+    <section class="panneau" id="p-prestations">
+      <div class="carte">
+        <h2>Prestations &amp; prix</h2>
+        <p class="note">Le prix est libre : « 15 000 F », « dès 10 000 F », « Sur devis »… Laissez vide pour ne rien afficher. 4 prestations maximum par catégorie (une par case du distributeur).</p>
+        <label class="bascule"><input type="checkbox" id="afficher-prix"> Afficher les prix sur le site</label>
+        <label class="champ"><span>Phrase sous le titre du distributeur</span><input id="txt-tarifs"></label>
+        <div id="liste-prestations"></div>
+      </div>
+    </section>
+
+    <!-- Couleurs -->
+    <section class="panneau" id="p-couleurs">
+      <div class="carte">
+        <h2>Couleurs du site</h2>
+        <p class="note">Choisissez un thème tout prêt ou réglez chaque couleur. Utilisez « Aperçu » en bas pour voir le résultat sur le vrai site avant de publier.</p>
+        <div class="themes" id="themes"></div>
+      </div>
+      <div class="carte">
+        <div class="couleurs" id="couleurs"></div>
+        <div class="apercu-couleurs" id="apercu-couleurs">
+          <div class="ac-haut"><h3>Nadrey</h3><p>Votre beauté, notre passion !</p></div>
+          <div class="ac-bas"><span class="b1">Réserver un fauteuil</span><span class="b2">Galerie</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infos -->
+    <section class="panneau" id="p-infos">
+      <div class="carte">
+        <h2>Contact</h2>
+        <div class="grille2">
+          <label class="champ"><span>Numéro WhatsApp (pour les liens)</span><input id="c-whatsapp" inputmode="tel" placeholder="221784445203"></label>
+          <label class="champ"><span>Téléphone affiché</span><input id="c-telephone" placeholder="+221 78 444 52 03"></label>
+          <label class="champ"><span>E-mail</span><input id="c-email" type="email"></label>
+          <label class="champ"><span>Lien Google Maps</span><input id="c-maps" type="url"></label>
+          <label class="champ"><span>Instagram (sans @)</span><input id="c-instagram"></label>
+          <label class="champ"><span>TikTok (sans @)</span><input id="c-tiktok"></label>
+          <label class="champ"><span>Page Facebook (lien complet)</span><input id="c-facebook" type="url" placeholder="https://www.facebook.com/..."></label>
+        </div>
+        <label class="champ"><span>Adresse (une ligne par retour à la ligne)</span><textarea id="c-adresse"></textarea></label>
+      </div>
+      <div class="carte">
+        <h2>Horaires</h2>
+        <p class="note">Une ligne par jour ou groupe de jours.</p>
+        <div id="horaires"></div>
+        <button class="btn petit" id="ajout-horaire">＋ Ajouter une ligne</button>
+      </div>
+    </section>
+
+    <!-- Textes -->
+    <section class="panneau" id="p-textes">
+      <div class="carte">
+        <h2>Bandeau d'annonce</h2>
+        <p class="note">Un bandeau doré affiché sous la vidéo d'accueil : promotion, fermeture exceptionnelle, nouveauté…</p>
+        <label class="bascule"><input type="checkbox" id="annonce-active"> Afficher le bandeau</label>
+        <label class="champ"><span>Texte du bandeau</span><input id="annonce-texte"></label>
+      </div>
+      <div class="carte">
+        <h2>Textes du site</h2>
+        <label class="champ"><span>Bienvenue — 1er paragraphe</span><textarea id="t-bienvenue1"></textarea></label>
+        <label class="champ"><span>Bienvenue — 2e paragraphe</span><textarea id="t-bienvenue2"></textarea></label>
+        <label class="champ"><span>L'équipe — présentation</span><textarea id="t-equipe"></textarea></label>
+        <label class="champ"><span>Citation</span><input id="t-citation"></label>
+      </div>
+    </section>
+  </main>
+
+  <div class="pied">
+    <div class="contenu">
+      <span class="etat" id="etat">Aucune modification.</span>
+      <button class="btn" id="btn-apercu">👁 Aperçu</button>
+      <button class="btn plein" id="btn-publier">Publier sur le site</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DEPOT = 'EstherK2025/nadreydivinebeauty', BRANCHE = 'main', API = 'https://api.github.com';
+  const CATS = [['A','Tresses','tresses'],['B','Twist','twist'],['C','Locks','locks'],['D','Coiffures cérémonie','ceremonie'],['E','Onglerie','onglerie']];
+  const CATS_GAL = [['onglerie','Onglerie'],['locks','Locks'],['ceremonie','Cérémonie'],['tresses','Tresses'],['twist','Twist']];
+  const COULEURS = [
+    ['nuit','Fond principal','Le fond sombre du site'],['prune','Fond des sections','Infos, cartes…'],['prune2','Fond secondaire','Dégradés, encadrés'],
+    ['violet','Violet','Bulles, accents'],['or','Or','Boutons, titres, filets'],['orClair','Or clair','Textes dorés'],['creme','Crème','Distributeur, cadres clairs']];
+  const THEMES = {
+    'Original violet & or': {nuit:'#140818',prune:'#24102c',prune2:'#341a3f',violet:'#5a1b73',or:'#d9b26a',orClair:'#f3dca4',creme:'#f7efe4'},
+    'Prune & rose gold': {nuit:'#1a0b14',prune:'#2b1220',prune2:'#3d1a2e',violet:'#8a2c5a',or:'#e0a48f',orClair:'#f6d3c6',creme:'#fbf0ec'},
+    'Nuit & or champagne': {nuit:'#0e0c0d',prune:'#1b1719',prune2:'#2a2427',violet:'#4a3b52',or:'#cfae73',orClair:'#efdcb3',creme:'#f6f0e6'},
+    'Émeraude & or': {nuit:'#071512',prune:'#0f2420',prune2:'#17352f',violet:'#1d5c4f',or:'#d6b46a',orClair:'#f1dfa8',creme:'#f4f0e4'},
+    'Bordeaux & or': {nuit:'#160709',prune:'#2a0f14',prune2:'#3d1820',violet:'#7a1e2e',or:'#d9ae66',orClair:'#f3d9a2',creme:'#f8efe6'},
+  };
+  const $ = id => document.getElementById(id);
+  const echap = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let jeton = localStorage.getItem('nadreyJeton') || '';
+  let D = null, sha = null, modifie = false;
+  const enAttente = new Map(); // chemin -> dataURL des nouvelles photos
+
+  // ---------- GitHub
+  async function gh(chemin, opts = {}) {
+    const r = await fetch(API + chemin, { ...opts, headers: { Authorization: 'Bearer ' + jeton, Accept: 'application/vnd.github+json', ...(opts.body ? {'Content-Type':'application/json'} : {}) } });
+    if (!r.ok) { const e = new Error('GitHub ' + r.status); e.statut = r.status; try { e.detail = (await r.json()).message; } catch (_) {} throw e; }
+    return r.status === 204 ? null : r.json();
+  }
+  const b64VersTexte = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, '')), c => c.charCodeAt(0)));
+  const texteVersB64 = t => { const o = new TextEncoder().encode(t); let s = ''; for (let i = 0; i < o.length; i += 0x8000) s += String.fromCharCode(...o.subarray(i, i + 0x8000)); return btoa(s); };
+  async function lireDonnees() {
+    const f = await gh(`/repos/${DEPOT}/contents/donnees.json?ref=${BRANCHE}&t=${Date.now()}`);
+    sha = f.sha; return JSON.parse(b64VersTexte(f.content));
+  }
+  async function ecrire(chemin, contenuB64, message, shaFichier) {
+    return gh(`/repos/${DEPOT}/contents/${chemin}`, { method: 'PUT', body: JSON.stringify({ message, content: contenuB64, branch: BRANCHE, ...(shaFichier ? { sha: shaFichier } : {}) }) });
+  }
+
+  // ---------- Connexion
+  async function connecter() {
+    $('msg-connexion').className = 'msg'; $('msg-connexion').textContent = 'Connexion…'; $('btn-connexion').disabled = true;
+    try {
+      const depot = await gh(`/repos/${DEPOT}`);
+      if (depot.permissions && !depot.permissions.push) throw Object.assign(new Error(), { detail: "Cette clé ne permet pas de modifier le site (permission « Contents : Read and write » manquante)." });
+      D = await lireDonnees();
+      localStorage.setItem('nadreyJeton', jeton);
+      $('connexion').hidden = true; $('appli').hidden = false;
+      remplir(); etat('Aucune modification.');
+    } catch (e) {
+      $('msg-connexion').className = 'msg err';
+      $('msg-connexion').textContent = e.statut === 401 ? "Clé refusée : vérifiez-la ou créez-en une nouvelle." : e.statut === 404 ? "Le site est introuvable avec cette clé : avez-vous bien choisi le dépôt « nadreydivinebeauty » ?" : (e.detail || "Connexion impossible. Vérifiez votre connexion internet.");
+      localStorage.removeItem('nadreyJeton');
+    } finally { $('btn-connexion').disabled = false; }
+  }
+  $('form-connexion').addEventListener('submit', e => { e.preventDefault(); jeton = $('jeton').value.trim(); connecter(); });
+  $('deconnexion').addEventListener('click', () => { if (modifie && !confirm('Des modifications ne sont pas publiées. Se déconnecter quand même ?')) return; localStorage.removeItem('nadreyJeton'); location.reload(); });
+  if (jeton) connecter();
+
+  // ---------- Onglets
+  $('onglets').addEventListener('click', e => {
+    const b = e.target.closest('.onglet'); if (!b) return;
+    document.querySelectorAll('.onglet').forEach(o => o.classList.toggle('actif', o === b));
+    document.querySelectorAll('.panneau').forEach(p => p.classList.toggle('actif', p.id === 'p-' + b.dataset.p));
+    scrollTo({ top: 0 });
+  });
+
+  // ---------- État
+  function etat(t, cls = '') { const e = $('etat'); e.textContent = t; e.className = 'etat ' + cls; }
+  function change() { modifie = true; etat('Modifications non publiées.', 'modifie'); }
+  addEventListener('beforeunload', e => { if (modifie) { e.preventDefault(); e.returnValue = ''; } });
+  const src = chemin => enAttente.get(chemin) || chemin;
+
+  // ---------- Remplissage
+  function remplir() {
+    D.couleurs ||= {}; D.textes ||= {}; D.annonce ||= { active: false, texte: '' }; D.horaires ||= []; D.equipe ||= [];
+    dessinerPhotos(); dessinerEquipe(); dessinerPrestations(); dessinerCouleurs(); dessinerHoraires();
+    $('afficher-prix').checked = !!D.afficherPrix;
+    $('txt-tarifs').value = D.textes.tarifs || '';
+    ['whatsapp','telephone','email','maps','instagram','tiktok','facebook','adresse'].forEach(k => $('c-' + k).value = D.contact[k] || '');
+    $('annonce-active').checked = !!D.annonce.active; $('annonce-texte').value = D.annonce.texte || '';
+    ['bienvenue1','bienvenue2','equipe','citation'].forEach(k => $('t-' + k).value = D.textes[k] || '');
+  }
+  // champs simples
+  $('afficher-prix').addEventListener('change', e => { D.afficherPrix = e.target.checked; change(); });
+  $('txt-tarifs').addEventListener('input', e => { D.textes.tarifs = e.target.value; change(); });
+  ['whatsapp','telephone','email','maps','instagram','tiktok','facebook','adresse'].forEach(k => $('c-' + k).addEventListener('input', e => { D.contact[k] = e.target.value; change(); }));
+  $('annonce-active').addEventListener('change', e => { D.annonce.active = e.target.checked; change(); });
+  $('annonce-texte').addEventListener('input', e => { D.annonce.texte = e.target.value; change(); });
+  ['bienvenue1','bienvenue2','equipe','citation'].forEach(k => $('t-' + k).addEventListener('input', e => { D.textes[k] = e.target.value; change(); }));
+
+  // ---------- Galerie
+  function dessinerPhotos() {
+    $('photos').innerHTML = D.galerie.map((g, i) => `
+      <div class="photo">
+        <div class="img" style="background-image:url('${echap(src(g.fichier))}')">${enAttente.has(g.fichier) ? '<span class="nouveau">Nouvelle</span>' : ''}</div>
+        <div class="corps">
+          <input value="${echap(g.legende)}" data-i="${i}" data-k="legende" placeholder="Légende">
+          <select data-i="${i}" data-k="cat">${CATS_GAL.map(([v, n]) => `<option value="${v}" ${g.cat === v ? 'selected' : ''}>${n}</option>`).join('')}</select>
+          <div class="actions"><button data-a="gauche" data-i="${i}" title="Avancer">◀</button><button data-a="droite" data-i="${i}" title="Reculer">▶</button><button class="sup" data-a="sup" data-i="${i}" title="Retirer">🗑</button></div>
+        </div>
+      </div>`).join('') || '<p style="color:var(--doux)">Aucune photo pour l\'instant.</p>';
+  }
+  $('photos').addEventListener('input', e => { const t = e.target; if (t.dataset.k) { D.galerie[+t.dataset.i][t.dataset.k] = t.value; change(); } });
+  $('photos').addEventListener('click', e => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const i = +b.dataset.i, g = D.galerie;
+    if (b.dataset.a === 'gauche' && i > 0) [g[i - 1], g[i]] = [g[i], g[i - 1]];
+    else if (b.dataset.a === 'droite' && i < g.length - 1) [g[i + 1], g[i]] = [g[i], g[i + 1]];
+    else if (b.dataset.a === 'sup') { if (!confirm('Retirer cette photo de la galerie ?')) return; g.splice(i, 1); }
+    else return;
+    dessinerPhotos(); dessinerEquipe(); change();
+  });
+  function reduire(fichier, max = 1400) {
+    return new Promise((ok, ko) => {
+      const im = new Image(), url = URL.createObjectURL(fichier);
+      im.onload = () => {
+        const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        ok(c.toDataURL('image/jpeg', .85));
+      };
+      im.onerror = () => ko(new Error('Image illisible')); im.src = url;
+    });
+  }
+  async function ajouterPhotos(liste) {
+    const fichiers = [...liste].filter(f => f.type.startsWith('image/'));
+    if (!fichiers.length) return;
+    etat('Préparation des photos…');
+    for (const [n, f] of fichiers.entries()) {
+      try {
+        const data = await reduire(f);
+        const chemin = `images/galerie/photo-${Date.now().toString(36)}-${n}.jpg`;
+        enAttente.set(chemin, data);
+        D.galerie.unshift({ fichier: chemin, legende: 'Onglerie', cat: 'onglerie' });
+      } catch (e) { alert(`La photo « ${f.name} » n'a pas pu être lue.`); }
+    }
+    dessinerPhotos(); dessinerEquipe(); change();
+  }
+  $('fichiers').addEventListener('change', e => { ajouterPhotos(e.target.files); e.target.value = ''; });
+  const depot = $('depot');
+  ['dragenter','dragover'].forEach(t => depot.addEventListener(t, e => { e.preventDefault(); depot.classList.add('survol'); }));
+  ['dragleave','drop'].forEach(t => depot.addEventListener(t, e => { e.preventDefault(); depot.classList.remove('survol'); }));
+  depot.addEventListener('drop', e => ajouterPhotos(e.dataTransfer.files));
+
+  function dessinerEquipe() {
+    const noms = ['Les coiffeuses', 'Les expertes ongles', 'Les mises en beauté'];
+    const options = sel => D.galerie.map((g, i) => `<option value="${echap(g.fichier)}" ${g.fichier === sel ? 'selected' : ''}>Photo ${i + 1} · ${echap(g.legende)}</option>`).join('');
+    $('equipe-photos').innerHTML = noms.map((n, i) => {
+      const sel = D.equipe[i] || '';
+      const ext = sel && !D.galerie.some(g => g.fichier === sel) ? `<option value="${echap(sel)}" selected>Photo actuelle</option>` : '';
+      return `<div><div class="img" style="background-image:url('${echap(src(sel))}')"></div><small style="display:block;color:var(--doux);margin-bottom:4px">${n}</small><select data-e="${i}">${ext}${options(sel)}</select></div>`;
+    }).join('');
+  }
+  $('equipe-photos').addEventListener('change', e => { const i = e.target.dataset.e; if (i != null) { D.equipe[+i] = e.target.value; dessinerEquipe(); change(); } });
+
+  // ---------- Prestations
+  function dessinerPrestations() {
+    $('liste-prestations').innerHTML = CATS.map(([l, nom]) => {
+      const ps = D.prestations.filter(p => p.cat === nom);
+      return `<div class="categorie"><h3><span class="lettre">${l}</span>${nom}</h3>
+        ${ps.map((p, k) => { const i = D.prestations.indexOf(p); return `<div class="presta">
+          <span class="code">${l}${k + 1}</span>
+          <input class="nom" value="${echap(p.nom)}" data-i="${i}" data-k="nom" placeholder="Nom de la prestation">
+          <input class="prix" value="${echap(p.prix)}" data-i="${i}" data-k="prix" placeholder="Prix (ex. 15 000 F)">
+          <input type="color" value="${echap(p.couleur)}" data-i="${i}" data-k="couleur" title="Couleur de l'objet dans le distributeur">
+          <button class="ico" data-sup="${i}" title="Supprimer">×</button></div>`; }).join('')}
+        ${ps.length < 4 ? `<button class="btn petit" data-ajout="${nom}">＋ Ajouter dans ${nom}</button>` : ''}</div>`;
+    }).join('');
+  }
+  $('liste-prestations').addEventListener('input', e => { const t = e.target; if (t.dataset.k) { D.prestations[+t.dataset.i][t.dataset.k] = t.value; change(); } });
+  $('liste-prestations').addEventListener('click', e => {
+    const s = e.target.dataset.sup, a = e.target.dataset.ajout;
+    if (s != null) { if (!confirm(`Supprimer « ${D.prestations[+s].nom} » ?`)) return; D.prestations.splice(+s, 1); }
+    else if (a) { const dernier = [...D.prestations].reverse().find(p => p.cat === a); D.prestations.splice(dernier ? D.prestations.indexOf(dernier) + 1 : D.prestations.length, 0, { code: '', nom: 'Nouvelle prestation', cat: a, couleur: dernier ? dernier.couleur : '#5a1b73', prix: '' }); }
+    else return;
+    dessinerPrestations(); change();
+  });
+  function renumeroter() {
+    const res = [];
+    CATS.forEach(([l, nom]) => D.prestations.filter(p => p.cat === nom).slice(0, 4).forEach((p, k) => res.push({ ...p, code: l + (k + 1) })));
+    D.prestations = res;
+  }
+
+  // ---------- Couleurs
+  function dessinerCouleurs() {
+    $('themes').innerHTML = Object.entries(THEMES).map(([n, t]) => `<button class="theme" data-t="${n}"><i>${['nuit','violet','or','creme'].map(k => `<span style="background:${t[k]}"></span>`).join('')}</i>${n}</button>`).join('');
+    $('couleurs').innerHTML = COULEURS.map(([k, n, d]) => `<label class="couleur"><input type="color" data-c="${k}" value="${D.couleurs[k] || THEMES['Original violet & or'][k]}"><span><b>${n}</b><small>${d}</small></span></label>`).join('');
+    apercuCouleurs();
+  }
+  function apercuCouleurs() {
+    const c = { ...THEMES['Original violet & or'], ...D.couleurs }, a = $('apercu-couleurs');
+    a.querySelector('.ac-haut').style.cssText = `background:${c.nuit};color:${c.orClair}`;
+    a.querySelector('.ac-haut p').style.color = c.creme;
+    a.querySelector('.ac-bas').style.background = c.prune;
+    a.querySelector('.b1').style.cssText = `background:${c.or};color:${c.nuit}`;
+    a.querySelector('.b2').style.cssText = `border:1px solid ${c.or};color:${c.orClair};background:${c.violet}`;
+  }
+  $('couleurs').addEventListener('input', e => { const k = e.target.dataset.c; if (k) { D.couleurs[k] = e.target.value; apercuCouleurs(); change(); } });
+  $('themes').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; D.couleurs = { ...THEMES[b.dataset.t] }; dessinerCouleurs(); change(); });
+
+  // ---------- Horaires
+  function dessinerHoraires() {
+    $('horaires').innerHTML = D.horaires.map((h, i) => `<div class="horaire"><input value="${echap(h.jour)}" data-i="${i}" data-k="jour" placeholder="Jour(s)"><input value="${echap(h.heures)}" data-i="${i}" data-k="heures" placeholder="Heures"><button class="ico" data-i="${i}" data-sup-h title="Supprimer">×</button></div>`).join('');
+  }
+  $('horaires').addEventListener('input', e => { const t = e.target; if (t.dataset.k) { D.horaires[+t.dataset.i][t.dataset.k] = t.value; change(); } });
+  $('horaires').addEventListener('click', e => { if (e.target.hasAttribute('data-sup-h')) { D.horaires.splice(+e.target.dataset.i, 1); dessinerHoraires(); change(); } });
+  $('ajout-horaire').addEventListener('click', () => { D.horaires.push({ jour: '', heures: '' }); dessinerHoraires(); change(); });
+
+  // ---------- Aperçu
+  $('btn-apercu').addEventListener('click', () => {
+    renumeroter();
+    const copie = JSON.parse(JSON.stringify(D));
+    copie.galerie.forEach(g => g.fichier = src(g.fichier));
+    copie.equipe = copie.equipe.map(src);
+    try { localStorage.setItem('nadreyApercu', JSON.stringify(copie)); }
+    catch (e) { alert("L'aperçu est trop lourd avec toutes ces nouvelles photos : publiez d'abord une partie des photos."); return; }
+    window.open('./?apercu=1', '_blank');
+  });
+
+  // ---------- Publication
+  $('btn-publier').addEventListener('click', async () => {
+    const b = $('btn-publier'); b.disabled = true;
+    try {
+      renumeroter();
+      D.contact.whatsapp = (D.contact.whatsapp || '').replace(/\D/g, '');
+      const utilisees = new Set([...D.galerie.map(g => g.fichier), ...D.equipe]);
+      const aEnvoyer = [...enAttente.keys()].filter(c => utilisees.has(c));
+      for (const [n, chemin] of aEnvoyer.entries()) {
+        etat(`Envoi des photos… ${n + 1}/${aEnvoyer.length}`);
+        await ecrire(chemin, enAttente.get(chemin).split(',')[1], 'Admin : ajout d\'une photo');
+        enAttente.delete(chemin);
+      }
+      etat('Enregistrement…');
+      const json = JSON.stringify(D, null, 2) + '\n';
+      try { await ecrire('donnees.json', texteVersB64(json), 'Admin : mise à jour du site', sha); }
+      catch (e) { if (e.statut !== 409 && e.statut !== 422) throw e; await lireDonnees(); await ecrire('donnees.json', texteVersB64(json), 'Admin : mise à jour du site', sha); }
+      const f = await gh(`/repos/${DEPOT}/contents/donnees.json?ref=${BRANCHE}&t=${Date.now()}`); sha = f.sha;
+      modifie = false; enAttente.clear(); dessinerPhotos(); dessinerEquipe(); dessinerPrestations();
+      etat('✓ Publié ! Le site sera à jour dans 1 à 2 minutes.', 'ok');
+    } catch (e) {
+      etat(e.statut === 401 ? 'Clé expirée ou refusée : reconnectez-vous.' : 'Échec de la publication' + (e.detail ? ' : ' + e.detail : '. Vérifiez votre connexion et réessayez.'), 'err');
+    } finally { b.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>
