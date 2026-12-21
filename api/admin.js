@@ -1,12 +1,15 @@
 // Espace admin : vérifie le mot de passe puis enregistre les modifications dans le dépôt GitHub.
 // Variables à définir dans Vercel (Settings → Environment Variables) :
-//   ADMIN_MOT_DE_PASSE : le mot de passe de l'espace admin
-//   GITHUB_JETON       : clé GitHub « fine-grained » limitée au dépôt, permission Contents : Read and write
+//   ADMIN_MOT_DE_PASSE (ou ADMIN_PASSWORD) : le mot de passe de l'espace admin
+//   GITHUB_JETON (ou GITHUB_TOKEN) : clé GitHub « fine-grained » limitée au dépôt, permission Contents : Read and write
 const crypto = require('crypto');
 
 const DEPOT = process.env.GITHUB_DEPOT || 'EstherK2025/nadreydivinebeauty';
 const BRANCHE = process.env.GITHUB_BRANCHE || 'main';
 const API = 'https://api.github.com';
+// Noms acceptés pour les variables (français ou anglais)
+const MOT_DE_PASSE = () => process.env.ADMIN_MOT_DE_PASSE || process.env.ADMIN_PASSWORD || '';
+const JETON = () => process.env.GITHUB_JETON || process.env.GITHUB_TOKEN || '';
 const CHEMIN_PHOTO = /^images\/galerie\/[a-z0-9-]{3,60}\.jpg$/;
 
 // Limite les essais de mot de passe (par instance) : 8 échecs par quart d'heure et par adresse.
@@ -15,7 +18,7 @@ const bloque = ip => { const e = echecs.get(ip); return e && e.n >= 8 && Date.no
 const noterEchec = ip => { const e = echecs.get(ip); echecs.set(ip, e && Date.now() - e.t < 15 * 60e3 ? { n: e.n + 1, t: e.t } : { n: 1, t: Date.now() }); };
 
 function motDePasseValide(donne) {
-  const attendu = process.env.ADMIN_MOT_DE_PASSE || '';
+  const attendu = MOT_DE_PASSE();
   const a = crypto.createHash('sha256').update(String(donne || '')).digest();
   const b = crypto.createHash('sha256').update(attendu).digest();
   return attendu.length > 0 && crypto.timingSafeEqual(a, b);
@@ -24,7 +27,7 @@ function motDePasseValide(donne) {
 async function gh(chemin, opts = {}) {
   const r = await fetch(API + chemin, {
     ...opts,
-    headers: { Authorization: 'Bearer ' + process.env.GITHUB_JETON, Accept: 'application/vnd.github+json', 'User-Agent': 'nadrey-admin', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) },
+    headers: { Authorization: 'Bearer ' + JETON(), Accept: 'application/vnd.github+json', 'User-Agent': 'nadrey-admin', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) },
   });
   if (!r.ok) { const e = new Error('GitHub ' + r.status); e.statut = r.status; try { e.detail = (await r.json()).message; } catch (_) {} throw e; }
   return r.json();
@@ -40,7 +43,7 @@ function verifierDonnees(d) {
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ erreur: 'Méthode non autorisée' });
-  if (!process.env.ADMIN_MOT_DE_PASSE || !process.env.GITHUB_JETON) return res.status(503).json({ erreur: 'non-configure' });
+  if (!MOT_DE_PASSE() || !JETON()) return res.status(503).json({ erreur: 'non-configure' });
 
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'inconnu';
   if (bloque(ip)) return res.status(429).json({ erreur: 'Trop d\'essais. Réessayez dans 15 minutes.' });

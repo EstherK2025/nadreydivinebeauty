@@ -121,9 +121,9 @@
   <div class="aide" id="aide-config" hidden>
     <p style="color:var(--texte);margin-bottom:8px"><b>L'espace admin n'est pas encore activé.</b> À faire une seule fois, dans Vercel :</p>
     <ol>
-      <li>Ouvrez le projet <b>nadreydivinebeauty</b> sur vercel.com → <b>Settings</b> → <b>Environment Variables</b>.</li>
-      <li>Ajoutez <code>ADMIN_MOT_DE_PASSE</code> : le mot de passe de votre choix.</li>
-      <li>Ajoutez <code>GITHUB_JETON</code> : une clé GitHub créée sur <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">cette page</a> (dépôt <b>nadreydivinebeauty</b> uniquement, permission <b>Contents : Read and write</b>).</li>
+      <li>Ouvrez le projet <b>nadreydivinebeauty</b> sur vercel.com (celui de l’adresse nadreydivinebeauty.vercel.app) → <b>Settings</b> → <b>Environment Variables</b>.</li>
+      <li>Ajoutez <code>ADMIN_PASSWORD</code> : le mot de passe de votre choix.</li>
+      <li>Ajoutez <code>GITHUB_TOKEN</code> : une clé GitHub créée sur <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">cette page</a> (dépôt <b>nadreydivinebeauty</b> uniquement, permission <b>Contents : Read and write</b>).</li>
       <li>Onglet <b>Deployments</b> → sur le dernier déploiement : <b>⋯ → Redeploy</b>.</li>
     </ol>
   </div>
@@ -274,7 +274,7 @@
     return j;
   }
   const messageErreur = e => e.code === 'non-configure' ? "L'espace admin n'est pas encore activé (voir ci-dessous)."
-    : e.code === 'cle-github' ? "La clé GitHub enregistrée dans Vercel est refusée ou expirée : créez-en une nouvelle (GITHUB_JETON)."
+    : e.code === 'cle-github' ? "La clé GitHub enregistrée dans Vercel est refusée ou expirée : créez-en une nouvelle (GITHUB_TOKEN)."
     : e.message;
 
   // ---------- Connexion

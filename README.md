@@ -23,8 +23,8 @@ dans ce dépôt GitHub, et le site est à jour 1 à 2 minutes plus tard.
 Connexion : par **mot de passe**. Le mot de passe est vérifié par la fonction serveur `api/admin.js`
 (Vercel), qui enregistre ensuite les changements dans ce dépôt. À régler une seule fois dans Vercel
 (projet → Settings → Environment Variables), puis redéployer :
-- `ADMIN_MOT_DE_PASSE` : le mot de passe de l'espace admin (pour le changer : modifier la variable et redéployer) ;
-- `GITHUB_JETON` : clé GitHub « fine-grained » limitée au dépôt `nadreydivinebeauty`,
+- `ADMIN_PASSWORD` (ou `ADMIN_MOT_DE_PASSE`) : le mot de passe de l'espace admin (pour le changer : modifier la variable et redéployer) ;
+- `GITHUB_TOKEN` (ou `GITHUB_JETON`) : clé GitHub « fine-grained » limitée au dépôt `nadreydivinebeauty`,
   permission **Contents : Read and write**.
 
 L'espace admin ne fonctionne que sur le site Vercel (GitHub Pages n'exécute pas de fonctions serveur).
