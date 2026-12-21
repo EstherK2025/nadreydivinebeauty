@@ -113,25 +113,20 @@
   <img src="images/logo-or.png" alt="">
   <h1>Espace admin</h1>
   <p>Nadrey Divine Beauty</p>
-  <div class="aide">
-    <p style="color:var(--texte);margin-bottom:8px">Pour modifier le site, il faut une <b>clé d'accès GitHub</b> (là où le site est enregistré). Elle reste uniquement sur cet appareil.</p>
-    <details>
-      <summary>Comment obtenir ma clé ? (une seule fois)</summary>
-      <ol>
-        <li>Connectez-vous à GitHub puis ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">cette page</a>.</li>
-        <li>Nom : « Admin site Nadrey ». Expiration : 1 an (ou plus).</li>
-        <li><b>Repository access</b> → <i>Only select repositories</i> → choisissez <b>nadreydivinebeauty</b>.</li>
-        <li><b>Permissions</b> → <i>Repository permissions</i> → <b>Contents</b> → <i>Read and write</i>.</li>
-        <li>Cliquez sur <b>Generate token</b>, copiez la clé (elle commence par <code>github_pat_</code>) et collez-la ci-dessous.</li>
-      </ol>
-      <p style="margin-top:8px">Ne communiquez jamais cette clé à personne : elle permet de modifier le site.</p>
-    </details>
-  </div>
   <form id="form-connexion">
-    <input type="password" id="jeton" placeholder="Collez votre clé GitHub ici" autocomplete="off" required>
+    <input type="password" id="mdp" placeholder="Mot de passe" autocomplete="current-password" required>
     <button class="btn plein" style="width:100%;margin-top:12px" id="btn-connexion">Se connecter</button>
   </form>
   <p class="msg" id="msg-connexion"></p>
+  <div class="aide" id="aide-config" hidden>
+    <p style="color:var(--texte);margin-bottom:8px"><b>L'espace admin n'est pas encore activé.</b> À faire une seule fois, dans Vercel :</p>
+    <ol>
+      <li>Ouvrez le projet <b>nadreydivinebeauty</b> sur vercel.com → <b>Settings</b> → <b>Environment Variables</b>.</li>
+      <li>Ajoutez <code>ADMIN_MOT_DE_PASSE</code> : le mot de passe de votre choix.</li>
+      <li>Ajoutez <code>GITHUB_JETON</code> : une clé GitHub créée sur <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">cette page</a> (dépôt <b>nadreydivinebeauty</b> uniquement, permission <b>Contents : Read and write</b>).</li>
+      <li>Onglet <b>Deployments</b> → sur le dernier déploiement : <b>⋯ → Redeploy</b>.</li>
+    </ol>
+  </div>
 </section>
 
 <!-- ===== Application ===== -->
@@ -251,7 +246,6 @@
 
 <script>
 (() => {
-  const DEPOT = 'EstherK2025/nadreydivinebeauty', BRANCHE = 'main', API = 'https://api.github.com';
   const CATS = [['A','Tresses','tresses'],['B','Twist','twist'],['C','Locks','locks'],['D','Coiffures cérémonie','ceremonie'],['E','Onglerie','onglerie']];
   const CATS_GAL = [['onglerie','Onglerie'],['locks','Locks'],['ceremonie','Cérémonie'],['tresses','Tresses'],['twist','Twist']];
   const COULEURS = [
@@ -266,45 +260,40 @@
   };
   const $ = id => document.getElementById(id);
   const echap = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let jeton = localStorage.getItem('nadreyJeton') || '';
-  let D = null, sha = null, modifie = false;
+  let mdp = sessionStorage.getItem('nadreyMdp') || '';
+  let D = null, modifie = false;
   const enAttente = new Map(); // chemin -> dataURL des nouvelles photos
 
-  // ---------- GitHub
-  async function gh(chemin, opts = {}) {
-    const r = await fetch(API + chemin, { ...opts, headers: { Authorization: 'Bearer ' + jeton, Accept: 'application/vnd.github+json', ...(opts.body ? {'Content-Type':'application/json'} : {}) } });
-    if (!r.ok) { const e = new Error('GitHub ' + r.status); e.statut = r.status; try { e.detail = (await r.json()).message; } catch (_) {} throw e; }
-    return r.status === 204 ? null : r.json();
+  // ---------- Serveur (fonction Vercel /api/admin)
+  async function api(action, donnees = {}) {
+    let r;
+    try { r = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, motDePasse: mdp, ...donnees }) }); }
+    catch (_) { throw Object.assign(new Error('Pas de connexion internet.'), { statut: 0 }); }
+    let j = {}; try { j = await r.json(); } catch (_) {}
+    if (!r.ok) throw Object.assign(new Error(j.erreur || 'Erreur ' + r.status), { statut: r.status, code: j.erreur });
+    return j;
   }
-  const b64VersTexte = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, '')), c => c.charCodeAt(0)));
-  const texteVersB64 = t => { const o = new TextEncoder().encode(t); let s = ''; for (let i = 0; i < o.length; i += 0x8000) s += String.fromCharCode(...o.subarray(i, i + 0x8000)); return btoa(s); };
-  async function lireDonnees() {
-    const f = await gh(`/repos/${DEPOT}/contents/donnees.json?ref=${BRANCHE}&t=${Date.now()}`);
-    sha = f.sha; return JSON.parse(b64VersTexte(f.content));
-  }
-  async function ecrire(chemin, contenuB64, message, shaFichier) {
-    return gh(`/repos/${DEPOT}/contents/${chemin}`, { method: 'PUT', body: JSON.stringify({ message, content: contenuB64, branch: BRANCHE, ...(shaFichier ? { sha: shaFichier } : {}) }) });
-  }
+  const messageErreur = e => e.code === 'non-configure' ? "L'espace admin n'est pas encore activé (voir ci-dessous)."
+    : e.code === 'cle-github' ? "La clé GitHub enregistrée dans Vercel est refusée ou expirée : créez-en une nouvelle (GITHUB_JETON)."
+    : e.message;
 
   // ---------- Connexion
   async function connecter() {
     $('msg-connexion').className = 'msg'; $('msg-connexion').textContent = 'Connexion…'; $('btn-connexion').disabled = true;
     try {
-      const depot = await gh(`/repos/${DEPOT}`);
-      if (depot.permissions && !depot.permissions.push) throw Object.assign(new Error(), { detail: "Cette clé ne permet pas de modifier le site (permission « Contents : Read and write » manquante)." });
-      D = await lireDonnees();
-      localStorage.setItem('nadreyJeton', jeton);
+      D = (await api('connexion')).donnees;
+      sessionStorage.setItem('nadreyMdp', mdp);
       $('connexion').hidden = true; $('appli').hidden = false;
       remplir(); etat('Aucune modification.');
     } catch (e) {
-      $('msg-connexion').className = 'msg err';
-      $('msg-connexion').textContent = e.statut === 401 ? "Clé refusée : vérifiez-la ou créez-en une nouvelle." : e.statut === 404 ? "Le site est introuvable avec cette clé : avez-vous bien choisi le dépôt « nadreydivinebeauty » ?" : (e.detail || "Connexion impossible. Vérifiez votre connexion internet.");
-      localStorage.removeItem('nadreyJeton');
+      sessionStorage.removeItem('nadreyMdp');
+      $('msg-connexion').className = 'msg err'; $('msg-connexion').textContent = messageErreur(e);
+      $('aide-config').hidden = e.code !== 'non-configure';
     } finally { $('btn-connexion').disabled = false; }
   }
-  $('form-connexion').addEventListener('submit', e => { e.preventDefault(); jeton = $('jeton').value.trim(); connecter(); });
-  $('deconnexion').addEventListener('click', () => { if (modifie && !confirm('Des modifications ne sont pas publiées. Se déconnecter quand même ?')) return; localStorage.removeItem('nadreyJeton'); location.reload(); });
-  if (jeton) connecter();
+  $('form-connexion').addEventListener('submit', e => { e.preventDefault(); mdp = $('mdp').value; connecter(); });
+  $('deconnexion').addEventListener('click', () => { if (modifie && !confirm('Des modifications ne sont pas publiées. Se déconnecter quand même ?')) return; sessionStorage.removeItem('nadreyMdp'); modifie = false; location.reload(); });
+  if (mdp) connecter();
 
   // ---------- Onglets
   $('onglets').addEventListener('click', e => {
@@ -474,21 +463,18 @@
       renumeroter();
       D.contact.whatsapp = (D.contact.whatsapp || '').replace(/\D/g, '');
       const utilisees = new Set([...D.galerie.map(g => g.fichier), ...D.equipe]);
-      const aEnvoyer = [...enAttente.keys()].filter(c => utilisees.has(c));
+      const aEnvoyer = [...enAttente.keys()].filter(c => utilisees.has(c)), photos = [];
       for (const [n, chemin] of aEnvoyer.entries()) {
         etat(`Envoi des photos… ${n + 1}/${aEnvoyer.length}`);
-        await ecrire(chemin, enAttente.get(chemin).split(',')[1], 'Admin : ajout d\'une photo');
-        enAttente.delete(chemin);
+        const { sha } = await api('photo', { chemin, base64: enAttente.get(chemin).split(',')[1] });
+        photos.push({ chemin, sha });
       }
       etat('Enregistrement…');
-      const json = JSON.stringify(D, null, 2) + '\n';
-      try { await ecrire('donnees.json', texteVersB64(json), 'Admin : mise à jour du site', sha); }
-      catch (e) { if (e.statut !== 409 && e.statut !== 422) throw e; await lireDonnees(); await ecrire('donnees.json', texteVersB64(json), 'Admin : mise à jour du site', sha); }
-      const f = await gh(`/repos/${DEPOT}/contents/donnees.json?ref=${BRANCHE}&t=${Date.now()}`); sha = f.sha;
+      await api('publier', { donnees: D, photos });
       modifie = false; enAttente.clear(); dessinerPhotos(); dessinerEquipe(); dessinerPrestations();
       etat('✓ Publié ! Le site sera à jour dans 1 à 2 minutes.', 'ok');
     } catch (e) {
-      etat(e.statut === 401 ? 'Clé expirée ou refusée : reconnectez-vous.' : 'Échec de la publication' + (e.detail ? ' : ' + e.detail : '. Vérifiez votre connexion et réessayez.'), 'err');
+      etat(e.statut === 401 ? 'Mot de passe changé : reconnectez-vous.' : 'Échec de la publication : ' + messageErreur(e), 'err');
     } finally { b.disabled = false; }
   });
 })();

@@ -20,13 +20,18 @@ Depuis l'espace admin, on peut, sans toucher au code :
 « Aperçu » montre le résultat sur le vrai site avant de publier ; « Publier » enregistre les changements
 dans ce dépôt GitHub, et le site est à jour 1 à 2 minutes plus tard.
 
-Connexion : une clé GitHub « fine-grained » limitée au dépôt `nadreydivinebeauty`, avec la permission
-**Contents : Read and write** (le mode d'emploi est sur la page de connexion). La clé reste dans le
-navigateur de l'appareil utilisé ; ne jamais la partager.
+Connexion : par **mot de passe**. Le mot de passe est vérifié par la fonction serveur `api/admin.js`
+(Vercel), qui enregistre ensuite les changements dans ce dépôt. À régler une seule fois dans Vercel
+(projet → Settings → Environment Variables), puis redéployer :
+- `ADMIN_MOT_DE_PASSE` : le mot de passe de l'espace admin (pour le changer : modifier la variable et redéployer) ;
+- `GITHUB_JETON` : clé GitHub « fine-grained » limitée au dépôt `nadreydivinebeauty`,
+  permission **Contents : Read and write**.
+
+L'espace admin ne fonctionne que sur le site Vercel (GitHub Pages n'exécute pas de fonctions serveur).
 
 ## Fichiers
 
 - `index.html` : le site (la vidéo d'accueil `images/hero.mp4` n'est pas modifiable depuis l'admin).
 - `donnees.json` : tous les contenus modifiables depuis l'admin.
-- `admin.html` : l'espace admin.
+- `admin.html` : l'espace admin ; `api/admin.js` : sa fonction serveur (mot de passe + enregistrement).
 - `images/galerie/` : photos de la galerie (les photos ajoutées depuis l'admin y arrivent aussi).
