@@ -131,15 +131,14 @@
     box-shadow:inset 0 2px 12px rgba(0,0,0,.08);position:relative;overflow:hidden}
   .vitrine::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,transparent 30%,transparent 70%,rgba(255,255,255,.25) 100%);pointer-events:none}
   .etagere-tete{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--violet);font-weight:500}
-  .etagere-tete img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--or)}
+  .etagere-tete .bulle{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7b3897,var(--violet));color:var(--or-clair);border:1.5px solid var(--or);font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;letter-spacing:0}
   .etagere{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-bottom:10px;margin-bottom:10px;border-bottom:3px solid #d8c2a3}
   .etagere:last-child{margin-bottom:0}
   .case{background:none;border:none;text-align:center;padding:6px 2px 0;border-radius:8px;transition:background .2s;color:inherit}
   .case:hover,.case.active{background:rgba(90,27,115,.08)}
-  .flacon{height:46px;width:24px;margin:0 auto 4px;border-radius:6px 6px 4px 4px;position:relative;background:var(--c,#5a1b73);box-shadow:inset -4px 0 0 rgba(0,0,0,.15)}
-  .flacon::before{content:"";position:absolute;top:-9px;left:6px;width:12px;height:10px;border-radius:2px;background:var(--or)}
-  .flacon::after{content:"N";position:absolute;inset:14px 0 auto;font-family:'Cormorant Garamond',serif;font-size:.7rem;color:rgba(255,255,255,.85);text-align:center}
-  .case.tombe .flacon{animation:tombe .7s ease-in forwards}
+  .objet{display:block;height:56px;width:40px;margin:0 auto 2px;filter:drop-shadow(1px 3px 2px rgba(60,30,40,.25))}
+  .objet svg{width:100%;height:100%;display:block}
+  .case.tombe .objet{animation:tombe .7s ease-in forwards}
   @keyframes tombe{to{transform:translateY(240px) rotate(25deg);opacity:0}}
   .ressort{height:7px;margin:0 6px 4px;background:repeating-linear-gradient(90deg,#b9a183 0 2px,transparent 2px 6px);border-radius:4px}
   .case-nom{font-size:.66rem;line-height:1.25;display:block;min-height:2.5em;color:#4b3445}
@@ -224,8 +223,7 @@
   .barre div{height:4px;background:#e6d6c1;border-radius:2px;margin-top:.4rem;overflow:hidden}
   .barre i{display:block;height:100%;background:var(--or);transition:width .4s}
   .article{display:flex;align-items:center;gap:1rem;padding:.9rem 0;border-bottom:1px solid #ebdcc8}
-  .article .flacon{margin:0;height:40px;width:20px;flex:none}
-  .article .flacon::before{left:4px}
+  .article .objet{margin:0;height:44px;width:32px;flex:none}
   .article b{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;display:block;line-height:1.1}
   .article small{font-size:.7rem;color:#8a7468;letter-spacing:.1em}
   .article button{margin-left:auto;background:none;border:1px solid #d7c3a8;border-radius:50%;width:28px;height:28px;color:#8a7468}
@@ -512,12 +510,12 @@
 
   // Catégories du salon (lettre du distributeur, nom, photo)
   const CATEGORIES = [["A","Tresses","tresses"],["B","Twist","twist"],["C","Locks","locks"],["D","Coiffures cérémonie","ceremonie"],["E","Onglerie","onglerie"]];
-  // Prestations du distributeur : [code, nom, catégorie, couleur du flacon]
+  // Prestations du distributeur : [code, nom, catégorie, couleur de l'objet]
   const PRESTATIONS = [
     ["A1","Box braids","Tresses","#5a1b73"],["A2","Knotless braids","Tresses","#6f2a8a"],["A3","Nattes collées","Tresses","#843a9f"],["A4","Cornrows stylisés","Tresses","#9a4fb3"],
     ["B1","Twists","Twist","#3d0f52"],["B2","Passion twists","Twist","#4b1663"],["B3","Vanilles","Twist","#5e2475"],["B4","Mini twists","Twist","#7a3a90"],
-    ["C1","Départ de locks","Locks","#6b3e1f"],["C2","Retwist / entretien","Locks","#8c5224"],["C3","Coiffage de locks","Locks","#a3622c"],["C4","Coloration locks","Locks","#c27a34"],
-    ["D1","Chignon","Coiffures cérémonie","#b8893f"],["D2","Coiffure de mariée","Coiffures cérémonie","#d9b26a"],["D3","Coiffure lisse / wave","Coiffures cérémonie","#c79a52"],["D4","Pose de perruque","Coiffures cérémonie","#a77a33"],
+    ["C1","Départ de locks","Locks","#b5651d"],["C2","Retwist / entretien","Locks","#c97a2b"],["C3","Coiffage de locks","Locks","#d98c35"],["C4","Coloration locks","Locks","#e09a45"],
+    ["D1","Chignon","Coiffures cérémonie","#3a2318"],["D2","Coiffure de mariée","Coiffures cérémonie","#4a2c1d"],["D3","Coiffure lisse / wave","Coiffures cérémonie","#2c1a12"],["D4","Pose de perruque","Coiffures cérémonie","#5a3522"],
     ["E1","Pose gel","Onglerie","#c2185b"],["E2","Capsules","Onglerie","#d4607f"],["E3","French manucure","Onglerie","#e8a0b4"],["E4","Nail art","Onglerie","#9c1d3c"]
   ];
   // Galerie : [fichier, légende, catégorie, vidéo ?]
@@ -535,15 +533,49 @@
   $('annee').textContent = new Date().getFullYear();
   $('date').min = new Date().toISOString().split('T')[0];
 
+  // --- Objets dessinés par catégorie (tresse, twist, locks, chignon, vernis)
+  function icone(cat, c, id){
+    const ombre = '<g fill="#000" fill-opacity=".22">';
+    if (cat === "Tresses") {
+      let t = "";
+      for (let i = 0; i < 5; i++) { const y = 6 + i * 8;
+        t += `<ellipse cx="16.5" cy="${y}" rx="6.5" ry="4.6" transform="rotate(-32 16.5 ${y})" fill="${c}"/><ellipse cx="23.5" cy="${y+4}" rx="6.5" ry="4.6" transform="rotate(32 23.5 ${y+4})" fill="${c}"/><ellipse cx="23.5" cy="${y+4}" rx="6.5" ry="4.6" transform="rotate(32 23.5 ${y+4})" fill="#000" fill-opacity=".18"/>`; }
+      return t + `<rect x="15" y="44" width="10" height="3.5" rx="1.5" fill="#d9b26a"/><path d="M16 47.5 Q14 53 12 55 M20 47.5 L20 55.5 M24 47.5 Q26 53 28 55" stroke="${c}" stroke-width="2.4" stroke-linecap="round" fill="none"/>`;
+    }
+    if (cat === "Twist") {
+      let t = "";
+      for (let i = 0; i < 8; i++) { const y = 5 + i * 6;
+        t += `<ellipse cx="20" cy="${y}" rx="8" ry="3.8" transform="rotate(-38 20 ${y})" fill="${c}"/>` + (i % 2 ? `<ellipse cx="20" cy="${y}" rx="8" ry="3.8" transform="rotate(-38 20 ${y})" fill="#000" fill-opacity=".25"/>` : `<path d="M15 ${y+1} Q20 ${y-3} 25 ${y-2}" stroke="#fff" stroke-opacity=".3" stroke-width="1" fill="none"/>`); }
+      return t + `<path d="M20 49 Q19 53 17 55" stroke="${c}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+    }
+    if (cat === "Locks") {
+      const g = `<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d120d"/><stop offset=".45" stop-color="#2a1810"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>`;
+      let t = g;
+      [[7,2,50],[16.5,0,54],[26,3,49]].forEach(([x,y,h]) => {
+        t += `<rect x="${x}" y="${y}" width="7.5" height="${h}" rx="3.75" fill="url(#g${id})"/>`;
+        for (let k = 0; k < 7; k++) t += `<circle cx="${x + (k%2 ? 2 : 5.5)}" cy="${y + 5 + k*6.5}" r=".9" fill="#fff" fill-opacity=".18"/>`;
+      });
+      return t;
+    }
+    if (cat === "Coiffures cérémonie") {
+      return `<circle cx="20" cy="24" r="14" fill="${c}"/><path d="M8 22 Q14 12 24 13 Q32 15 33 23 M10 28 Q18 20 28 22 Q33 24 32 30 M13 34 Q20 28 29 31" stroke="#fff" stroke-opacity=".22" stroke-width="1.4" fill="none"/>`
+        + `<path d="M7 47 L31 15" stroke="#d9b26a" stroke-width="2.2" stroke-linecap="round"/><circle cx="31.5" cy="14.5" r="3.2" fill="#f7efe4" stroke="#d9b26a" stroke-width="1"/><circle cx="35" cy="19" r="2.2" fill="#f7efe4" stroke="#d9b26a" stroke-width=".8"/><circle cx="27.5" cy="11" r="2.2" fill="#f7efe4" stroke="#d9b26a" stroke-width=".8"/>`;
+    }
+    // Onglerie : flacon de vernis
+    return `<rect x="15" y="3" width="10" height="17" rx="2" fill="#2a1a24"/><rect x="16.5" y="4" width="2" height="15" rx="1" fill="#fff" fill-opacity=".25"/><rect x="13" y="19" width="14" height="4" rx="1" fill="#d9b26a"/>`
+      + `<rect x="7" y="22" width="26" height="31" rx="8" fill="${c}"/><rect x="7" y="22" width="26" height="31" rx="8" fill="url(#v${id})"/><defs><linearGradient id="v${id}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".25" stop-color="#fff" stop-opacity=".35"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><text x="20" y="42" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="11" fill="#fff" fill-opacity=".85">N</text>`;
+  }
+  const objet = (cat, c, id) => `<span class="objet"><svg viewBox="0 0 40 56" aria-hidden="true">${icone(cat, c, id)}</svg></span>`;
+
   // --- Construction de la vitrine
   const vitrine = $('vitrine');
   CATEGORIES.forEach(([l, nomCat, photo]) => {
     const et = document.createElement('div'); et.className = 'etagere';
-    et.innerHTML = `<div class="etagere-tete"><img src="images/categories/${photo}.jpg" alt="">${l} · ${nomCat}</div>`;
-    PRESTATIONS.filter(p => p[0][0] === l).forEach(([code, nom, , coul]) => {
+    et.innerHTML = `<div class="etagere-tete"><span class="bulle">${l}</span>${nomCat}</div>`;
+    PRESTATIONS.filter(p => p[0][0] === l).forEach(([code, nom, cat, coul]) => {
       const b = document.createElement('button');
       b.className = 'case'; b.dataset.code = code;
-      b.innerHTML = `<div class="flacon" style="--c:${coul}"></div><div class="ressort"></div><span class="case-nom">${nom}</span><span class="case-code">${code}</span>`;
+      b.innerHTML = `${objet(cat, coul, code)}<div class="ressort"></div><span class="case-nom">${nom}</span><span class="case-code">${code}</span>`;
       b.addEventListener('click', () => choisir(code));
       et.appendChild(b);
     });
@@ -588,7 +620,7 @@
                              : `Choisissez vos prestations dans le distributeur<div><i style="width:0"></i></div>`;
     $('articles').innerHTML = n ? [...selection].map(code => {
       const [, nom, cat, coul] = PRESTATIONS.find(p => p[0] === code);
-      return `<div class="article"><div class="flacon" style="--c:${coul}"></div><div><b>${nom}</b><small>${code} · ${cat}</small></div><button data-retire="${code}" aria-label="Retirer">−</button></div>`;
+      return `<div class="article">${objet(cat, coul, "p" + code)}<div><b>${nom}</b><small>${code} · ${cat}</small></div><button data-retire="${code}" aria-label="Retirer">−</button></div>`;
     }).join('') : `<p class="vide-panier">Votre sélection est vide.<br>Vous pouvez aussi réserver directement et préciser votre envie ci-dessous.</p>`;
     vitrine.querySelectorAll('.case').forEach(c => c.classList.toggle('active', selection.has(c.dataset.code)));
   }
