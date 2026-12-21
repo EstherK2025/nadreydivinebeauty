@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nadrey Divine Beauty — Salon de coiffure à Hann Maristes</title>
 <meta name="description" content="Nadrey Divine Beauty, salon de coiffure à Hann Maristes 1 : tresses, twists, nattes, tissages, perruques et soins. Votre beauté, notre passion !">
+<link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -37,7 +38,8 @@
   header.defile{background:rgba(255,255,255,.97);box-shadow:0 4px 20px rgba(0,0,0,.08)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
   .logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
-  .logo-rond{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--violet-fonce));display:grid;place-items:center;color:var(--or-clair);font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;border:2px solid var(--or)}
+  .logo-rond{width:50px;height:50px;border-radius:50%;background:var(--blanc);display:grid;place-items:center;padding:3px;box-shadow:0 0 0 2px var(--or)}
+  .logo-rond img{width:100%;height:100%;object-fit:contain}
   .logo-texte{line-height:1.1;color:var(--blanc);transition:color .3s}
   .logo-texte strong{font-family:'Playfair Display',serif;font-size:1.3rem;display:block}
   .logo-texte span{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
@@ -62,9 +64,14 @@
   .hero p.slogan{font-family:'Playfair Display',serif;font-style:italic;font-size:1.4rem;color:var(--or-clair);margin-bottom:1rem}
   .hero p.texte{opacity:.9;max-width:520px;margin-bottom:2rem}
   .hero-boutons{display:flex;gap:1rem;flex-wrap:wrap}
-  .hero-image{position:relative}
-  .hero-image img{border-radius:24px;border:4px solid var(--or);box-shadow:0 25px 60px rgba(0,0,0,.35);transform:rotate(2deg)}
-  .badge{position:absolute;bottom:-18px;left:-18px;background:var(--blanc);color:var(--violet);padding:1rem 1.3rem;border-radius:16px;box-shadow:var(--ombre);font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:.6rem}
+  .hero-image{position:relative;display:grid;place-items:center;aspect-ratio:1}
+  .hero-image::before,.hero-image::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(243,217,139,.35)}
+  .hero-image::before{inset:0}
+  .hero-image::after{inset:9%;border-style:dashed;animation:tourne 60s linear infinite}
+  @keyframes tourne{to{transform:rotate(360deg)}}
+  .hero-image img{width:68%;filter:drop-shadow(0 18px 40px rgba(0,0,0,.35));position:relative}
+  .halo{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,rgba(243,217,139,.22),transparent 70%)}
+  .badge{position:absolute;bottom:6%;left:0;background:var(--blanc);color:var(--violet);padding:1rem 1.3rem;border-radius:16px;box-shadow:var(--ombre);font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:.6rem}
   .badge b{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--or)}
 
   /* À propos */
@@ -91,8 +98,11 @@
   .carte li::before{content:"✦ ";color:var(--or)}
 
   /* Ouverture */
-  .ouverture-boite{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:center;background:linear-gradient(135deg,var(--violet-fonce),var(--violet));color:var(--blanc);border-radius:28px;padding:3rem;box-shadow:var(--ombre)}
-  .ouverture-boite img{border-radius:18px;border:3px solid var(--or)}
+  .ouverture-boite{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center;background:linear-gradient(135deg,var(--violet-fonce),var(--violet));color:var(--blanc);border-radius:28px;padding:3rem;box-shadow:var(--ombre)}
+  .chiffres{display:grid;gap:1rem}
+  .chiffre{background:rgba(255,255,255,.08);border:1px solid rgba(243,217,139,.4);border-radius:18px;padding:1.3rem 1.5rem}
+  .chiffre b{display:block;font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--or-clair);line-height:1.1}
+  .chiffre span{font-size:.9rem;opacity:.9}
   .ouverture-boite .titre{color:var(--or-clair)}
   .ouverture-boite p{opacity:.92;margin-bottom:1rem}
   .etiquette{display:inline-block;background:rgba(255,255,255,.12);border:1px solid var(--or);color:var(--or-clair);padding:.35rem .9rem;border-radius:30px;font-size:.8rem;margin-bottom:1rem}
@@ -150,7 +160,7 @@
 <header id="entete">
   <div class="conteneur nav">
     <a href="#accueil" class="logo">
-      <div class="logo-rond">N</div>
+      <div class="logo-rond"><img src="images/logo.png" alt=""></div>
       <div class="logo-texte"><strong>Nadrey</strong><span>Divine Beauty</span></div>
     </a>
     <ul class="menu" id="menu">
@@ -177,7 +187,8 @@
       </div>
     </div>
     <div class="hero-image">
-      <img src="images/affiche.webp" alt="Affiche de la grande ouverture du salon Nadrey Divine Beauty">
+      <div class="halo"></div>
+      <img src="images/logo-or.png" alt="Logo Nadrey Divine Beauty">
       <div class="badge"><b>✦</b> Nouveau salon<br>à Hann Maristes</div>
     </div>
   </div>
@@ -226,13 +237,17 @@
 <section class="section" id="ouverture">
   <div class="conteneur">
     <div class="ouverture-boite apparait">
-      <img src="images/affiche.webp" alt="Affiche Grande Ouverture : 20 % de réduction sur la main d'œuvre du 5 au 12 décembre 2026">
       <div>
         <span class="etiquette">Actualité · Décembre 2026</span>
         <h2 class="titre">Merci pour notre grande ouverture !</h2>
         <p>Du samedi 5 au samedi 12 décembre 2026, vous avez été nombreuses à découvrir notre nouveau salon et à profiter de <strong>20 % de réduction sur la main d'œuvre</strong>. Merci pour votre confiance et votre accueil !</p>
         <p>Notre équipe continue de vous recevoir dans notre nouvel espace beauté. Suivez-nous pour ne manquer aucune prochaine offre.</p>
         <a href="#contact" class="btn btn-or">Prendre rendez-vous</a>
+      </div>
+      <div class="chiffres">
+        <div class="chiffre"><b>20 %</b><span>de réduction sur la main d'œuvre pendant l'ouverture</span></div>
+        <div class="chiffre"><b>5 → 12 déc.</b><span>Une semaine de fête pour inaugurer le salon</span></div>
+        <div class="chiffre"><b>Hann Maristes 1</b><span>Notre nouveau local, derrière la Grande Mosquée</span></div>
       </div>
     </div>
   </div>
@@ -286,7 +301,7 @@
 
 <footer>
   <div class="conteneur">
-    <a href="#accueil" class="logo"><div class="logo-rond">N</div><div class="logo-texte"><strong>Nadrey</strong><span>Divine Beauty</span></div></a>
+    <a href="#accueil" class="logo"><img src="images/logo-or.png" alt="" style="width:64px"><div class="logo-texte"><strong>Nadrey</strong><span>Divine Beauty</span></div></a>
     <p class="slogan">Votre beauté, notre passion !</p>
     <div class="reseaux">
       <a href="#" aria-label="Instagram">IG</a>
