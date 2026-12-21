@@ -172,6 +172,52 @@
   .cadre{aspect-ratio:3/4.4;border-radius:999px 999px 6px 6px;overflow:hidden;position:relative;border:1px solid rgba(217,178,106,.45);
     background:linear-gradient(160deg,var(--prune-2),var(--prune))}
   .cadre:nth-child(3n+2){margin-top:3rem}
+
+  /* Galerie en carrousel courbé */
+  .carrousel{position:relative;height:560px;margin-top:2.6rem;perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .carrousel .cadre{position:absolute;left:50%;top:20px;width:300px;height:440px;aspect-ratio:auto;margin:0 0 0 -150px!important;
+    transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s,filter .8s;box-shadow:0 30px 60px rgba(0,0,0,.45);will-change:transform}
+  .carrousel .cadre:hover{transform:none}
+  .carrousel .cadre.cache{display:none}
+  .carrousel .cadre:not(.centre) figcaption{opacity:0}
+  .carrousel .cadre figcaption{transition:opacity .5s}
+  .carrousel-nav{display:flex;justify-content:center;align-items:center;gap:1.4rem;margin-top:.4rem}
+  .carrousel-nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(217,178,106,.5);background:none;color:var(--or);font-size:1.4rem;line-height:1;transition:.25s}
+  .carrousel-nav button:hover{background:var(--or);color:var(--nuit)}
+  .points{display:flex;gap:.45rem}
+  .points i{width:7px;height:7px;border-radius:50%;background:rgba(217,178,106,.3);transition:.3s;cursor:pointer}
+  .points i.actif{background:var(--or);width:22px;border-radius:4px}
+  .carrousel-legende{text-align:center;font-size:.8rem;color:var(--doux);margin-top:1rem;letter-spacing:.05em}
+
+  /* Étapes du rendez-vous */
+  .etapes{position:relative;max-width:1000px;margin:3rem auto 0;height:320px}
+  .etapes .pastille.p1{left:calc(50% - 22px);top:168px}.etapes .pastille.p3{left:calc(50% - 22px);top:168px}.etapes .pastille.p2{left:calc(50% - 22px);top:-72px}
+  .etape .num{left:50%;top:-34px;transform:translateX(-50%)}
+  .etapes svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .etapes .trace{fill:none;stroke:var(--or);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);transition:stroke-dashoffset 2.6s cubic-bezier(.4,0,.2,1)}
+  .etapes.visible .trace{stroke-dashoffset:0}
+  .etapes .ombre-trace{fill:none;stroke:rgba(217,178,106,.12);stroke-width:2;stroke-dasharray:3 7}
+  .etape{position:absolute;width:26%;text-align:center;opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+  .etapes.visible .etape{opacity:1;transform:none}
+  .etapes.visible .etape:nth-of-type(2){transition-delay:.9s}.etapes.visible .etape:nth-of-type(3){transition-delay:1.7s}.etapes.visible .etape:nth-of-type(1){transition-delay:.2s}
+  .etape .num{position:absolute;font-family:'Cormorant Garamond',serif;font-size:7rem;line-height:.8;color:rgba(217,178,106,.13);font-weight:600;z-index:-1}
+  .etape h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:500;color:var(--or-clair);margin-bottom:.4rem}
+  .etape p{font-size:.88rem;color:var(--doux);line-height:1.6}
+  .etape .pastille{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--nuit);border:1.5px solid var(--or);display:grid;place-items:center;color:var(--or);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+  .etapes.visible .etape .pastille{transform:scale(1)}
+  .etape .pastille svg{position:static;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+  @media (max-width:760px){
+    .carrousel{height:430px}
+    .carrousel .cadre{width:220px;height:320px;margin-left:-110px!important}
+    .etapes{height:auto;padding-left:64px;display:flex;flex-direction:column;gap:2.6rem}
+    .etapes > svg{display:none}
+    .etapes::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--or),rgba(217,178,106,.15))}
+    .etape{position:relative;width:auto;left:auto!important;top:auto!important}
+    .etape .pastille{left:-64px!important;top:0!important}
+    .etape .num{font-size:5rem;right:0;left:auto;top:-10px;transform:none}
+    .etape{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){.etapes .trace{transition:none}.carrousel .cadre{transition:none}}
   .cadre{cursor:zoom-in;transition:transform .4s}
   .cadre:hover{transform:translateY(-6px)}
   .cadre img,.cadre video{width:100%;height:100%;object-fit:cover;transition:transform .6s}
@@ -465,6 +511,40 @@
   </div>
 </section>
 
+<!-- ===== Votre rendez-vous en 3 étapes ===== -->
+<section class="section" id="etapes" style="overflow:hidden">
+  <div class="conteneur">
+    <div style="text-align:center" class="apparait">
+      <span class="surtitre">Notre savoir-faire</span>
+      <h2 class="titre">Votre moment, en trois temps</h2>
+    </div>
+    <div class="etapes" id="etapes-trace">
+      <svg viewBox="0 0 1000 330" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ombre-trace" d="M0,240 C80,240 120,240 170,240 C300,240 370,100 500,100 C630,100 700,240 830,240 C900,240 950,240 1000,240"/>
+        <path class="trace" d="M0,240 C80,240 120,240 170,240 C300,240 370,100 500,100 C630,100 700,240 830,240 C900,240 950,240 1000,240"/>
+      </svg>
+      <div class="etape" style="left:4%;top:50px">
+        <span class="pastille p1"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
+        <span class="num">1</span>
+        <h3>Accueil &amp; conseil</h3>
+        <p>On prend le temps d'écouter vos envies et d'étudier vos cheveux ou vos ongles pour choisir ensemble le bon style.</p>
+      </div>
+      <div class="etape" style="left:37%;top:150px">
+        <span class="pastille p2"><svg viewBox="0 0 24 24"><path d="M6 3l3 9M14 3l-3 9"/><circle cx="7" cy="17" r="3"/><circle cx="15" cy="17" r="3"/><path d="M9.3 15.2L11 12l1.7 3.2"/></svg></span>
+        <span class="num">2</span>
+        <h3>La réalisation</h3>
+        <p>Tresses, locks, chignon ou pose d'ongles : un travail précis et soigné, dans un cadre où vous vous détendez.</p>
+      </div>
+      <div class="etape" style="left:70%;top:50px">
+        <span class="pastille p3"><svg viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg></span>
+        <span class="num">3</span>
+        <h3>Finitions &amp; soins</h3>
+        <p>Derniers détails, conseils d'entretien… et vous repartez en vous sentant reine.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== Galerie ===== -->
 <section class="section" id="galerie">
   <div class="conteneur">
@@ -475,7 +555,8 @@
     </div>
     <div class="filtres" id="filtres"></div>
     <!-- Pour ajouter une photo : la mettre dans images/galerie/ et l'ajouter à la liste GALERIE dans le script en bas de page -->
-    <div class="galerie-grille" id="galerie-grille"></div>
+    <div class="carrousel" id="galerie-grille" aria-roledescription="carrousel"></div>
+    <div class="carrousel-nav"><button id="car-prec" aria-label="Photo précédente">‹</button><div class="points" id="car-points"></div><button id="car-suiv" aria-label="Photo suivante">›</button></div>
   </div>
 </section>
 
@@ -760,11 +841,11 @@
   const grille = $('galerie-grille');
   GALERIE.forEach(([f, leg, cat, video], i) => {
     const fig = document.createElement('figure');
-    fig.className = 'cadre apparait'; fig.dataset.cat = cat; fig.dataset.i = i;
+    fig.className = 'cadre'; fig.dataset.cat = cat; fig.dataset.i = i;
     fig.innerHTML = (video
       ? `<video src="images/galerie/${f}.mp4" poster="images/galerie/${f}.jpg" muted loop playsinline autoplay></video>`
       : `<img src="images/galerie/${f}.jpg" alt="${leg} — réalisation Nadrey Divine Beauty" loading="lazy">`) + `<figcaption>${leg}</figcaption>`;
-    fig.addEventListener('click', () => voir(i));
+    fig.addEventListener('click', () => { if (glisse) return; const v = visibles(), k = v.indexOf(i); if (k !== pos) { pos = k; placer(); } else voir(i); });
     grille.appendChild(fig);
   });
   [["tous","Tout voir"],["locks","Locks"],["ceremonie","Cérémonie"],["onglerie","Onglerie"]].forEach(([c, nom], i) => {
@@ -773,10 +854,43 @@
     b.addEventListener('click', () => {
       document.querySelectorAll('.filtre').forEach(x => x.classList.toggle('actif', x === b));
       grille.querySelectorAll('.cadre').forEach(fig => fig.classList.toggle('cache', c !== 'tous' && fig.dataset.cat !== c));
+      pos = 0; placer();
     });
     $('filtres').appendChild(b);
   });
-  let courant = 0;
+  let courant = 0, pos = 0, glisse = false;
+  function placer(){
+    const figs = [...grille.querySelectorAll('.cadre:not(.cache)')], n = figs.length, mobile = innerWidth < 760;
+    const ecart = mobile ? 150 : 250;
+    pos = (pos + n) % n;
+    figs.forEach((f, k) => {
+      let d = k - pos; if (d > n/2) d -= n; if (d < -n/2) d += n;
+      const a = Math.abs(d);
+      f.classList.toggle('centre', d === 0);
+      f.style.transform = `translateX(${d*ecart}px) translateZ(${-a*a*40 - a*90}px) rotateY(${-d*22}deg)`;
+      f.style.zIndex = 50 - a; f.style.opacity = a > 3 ? 0 : 1;
+      f.style.filter = d === 0 ? 'none' : `brightness(${1 - a*.18})`;
+      f.style.pointerEvents = a > 3 ? 'none' : '';
+    });
+    $('car-points').innerHTML = figs.map((_, k) => `<i class="${k === pos ? 'actif' : ''}" data-k="${k}"></i>`).join('');
+  }
+  $('car-points').addEventListener('click', e => { if (e.target.dataset.k) { pos = +e.target.dataset.k; placer(); } });
+  $('car-prec').addEventListener('click', () => { pos--; placer(); });
+  $('car-suiv').addEventListener('click', () => { pos++; placer(); });
+  let x0 = null;
+  grille.addEventListener('pointerdown', e => { x0 = e.clientX; glisse = false; });
+  grille.addEventListener('pointermove', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) { glisse = true; pos += e.clientX < x0 ? 1 : -1; x0 = null; placer(); } });
+  addEventListener('pointerup', () => { x0 = null; setTimeout(() => glisse = false, 50); });
+  let auto = setInterval(() => { if (!document.hidden && !$('visionneuse').classList.contains('ouvert')) { pos++; placer(); } }, 4000);
+  grille.addEventListener('mouseenter', () => clearInterval(auto));
+  grille.addEventListener('mouseleave', () => { clearInterval(auto); auto = setInterval(() => { pos++; placer(); }, 4000); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) clearInterval(auto);
+  addEventListener('resize', placer);
+  placer();
+
+  // --- Tracé des étapes
+  const tr = document.querySelector('#etapes-trace .trace');
+  if (tr) { tr.style.setProperty('--L', tr.getTotalLength()); }
   const visibles = () => [...grille.querySelectorAll('.cadre:not(.cache)')].map(f => +f.dataset.i);
   function voir(i){
     courant = i;
@@ -797,7 +911,7 @@
   });
 
   const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), {threshold:.12});
-  document.querySelectorAll('.apparait').forEach(el => obs.observe(el));
+  document.querySelectorAll('.apparait, #etapes-trace').forEach(el => obs.observe(el));
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('hero-video').pause();
 </script>
