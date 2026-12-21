@@ -238,8 +238,50 @@
   .tiroir-pied button:hover{background:var(--violet)}
   .tiroir-pied p{font-size:.68rem;color:#8a7468;text-align:center;margin-top:.6rem}
 
-  .wa{position:fixed;right:22px;bottom:22px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-  .wa svg{width:30px;fill:#fff}
+  /* ===== Bulle de conversation WhatsApp ===== */
+  .wa{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;border:none;background:#25d366;display:grid;place-items:center;z-index:66;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .25s}
+  .wa:hover{transform:scale(1.07)}
+  .wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:onde 2.4s ease-out infinite}
+  @keyframes onde{to{transform:scale(1.6);opacity:0}}
+  .wa svg{width:30px;fill:#fff;transition:transform .3s,opacity .2s}
+  .wa .croix{position:absolute;font-size:1.7rem;line-height:1;color:#fff;opacity:0;transform:rotate(-90deg);transition:.3s}
+  .wa.actif svg{opacity:0;transform:rotate(90deg)} .wa.actif .croix{opacity:1;transform:none} .wa.actif::before{display:none}
+  .wa .notif{position:absolute;top:-2px;right:-2px;width:20px;height:20px;border-radius:50%;background:#e5383b;color:#fff;font-size:.68rem;font-weight:500;display:grid;place-items:center;border:2px solid var(--nuit);transform:scale(0);transition:transform .3s}
+  .wa .notif.visible{transform:scale(1)}
+  .teaser{position:fixed;right:92px;bottom:30px;max-width:250px;background:#fff;color:#2b1a33;padding:.75rem 2rem .75rem 1rem;border-radius:16px 16px 4px 16px;font-size:.86rem;line-height:1.4;font-weight:400;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:61;opacity:0;transform:translateY(10px) scale(.95);transform-origin:bottom right;transition:.35s;pointer-events:none;cursor:pointer}
+  .teaser.visible{opacity:1;transform:none;pointer-events:auto}
+  .teaser b{color:var(--violet);font-weight:500}
+  .teaser button{position:absolute;top:4px;right:8px;background:none;border:none;color:#9a8a98;font-size:1.1rem;line-height:1}
+  .chat{position:fixed;right:22px;bottom:94px;width:350px;max-width:calc(100vw - 28px);border-radius:18px;overflow:hidden;background:#efe7dd;z-index:65;
+    box-shadow:0 22px 60px rgba(0,0,0,.5);transform-origin:bottom right;transform:scale(.7) translateY(20px);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s}
+  .chat.ouvert{transform:none;opacity:1;pointer-events:auto}
+  .chat-tete{display:flex;align-items:center;gap:.75rem;padding:.9rem 1rem;background:linear-gradient(135deg,var(--violet),var(--prune));color:#fff}
+  .chat-tete img{width:42px;height:42px;border-radius:50%;background:#fff;padding:3px;border:1.5px solid var(--or)}
+  .chat-tete b{display:block;font-weight:500;font-size:.95rem;line-height:1.2}
+  .chat-tete small{display:flex;align-items:center;gap:.35rem;font-size:.72rem;color:#d8f5dd}
+  .chat-tete small::before{content:"";width:7px;height:7px;border-radius:50%;background:#25d366}
+  .chat-tete .fermer-chat{margin-left:auto;background:none;border:none;color:#fff;font-size:1.5rem;line-height:1;opacity:.8}
+  .chat-corps{padding:1rem;min-height:200px;background-color:#efe7dd;background-image:radial-gradient(rgba(90,27,115,.07) 1.2px,transparent 1.2px);background-size:16px 16px}
+  .chat-date{text-align:center;margin-bottom:.8rem}
+  .chat-date span{background:#e1f2fb;color:#54656f;font-size:.68rem;padding:.2rem .6rem;border-radius:6px}
+  .msg{background:#fff;color:#2b1a33;padding:.6rem .8rem 1.1rem;border-radius:0 12px 12px 12px;font-size:.88rem;line-height:1.45;font-weight:400;max-width:88%;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.12);animation:pop .3s ease-out}
+  .msg b{color:var(--violet);font-weight:500;display:block;font-size:.75rem;margin-bottom:.15rem}
+  .msg .heure{position:absolute;right:9px;bottom:3px;font-size:.62rem;color:#999}
+  @keyframes pop{from{transform:scale(.8);opacity:0}}
+  .ecrit{display:inline-flex;gap:4px;background:#fff;padding:.75rem .9rem;border-radius:0 12px 12px 12px}
+  .chat [hidden]{display:none!important}
+  .ecrit i{width:7px;height:7px;border-radius:50%;background:#b3a9b5;animation:saut 1s infinite}
+  .ecrit i:nth-child(2){animation-delay:.15s}.ecrit i:nth-child(3){animation-delay:.3s}
+  @keyframes saut{30%{transform:translateY(-4px)}60%{transform:none}}
+  .choix{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+  .choix button{background:#fff;border:1px solid #25d366;color:#0f7a5a;border-radius:18px;padding:.4rem .8rem;font-size:.76rem;font-family:inherit;transition:background .2s,color .2s;animation:pop .3s ease-out backwards}
+  .choix button:hover{background:#25d366;color:#fff}
+  .chat-saisie{display:flex;gap:.5rem;padding:.6rem;background:#f0f2f5}
+  .chat-saisie input{flex:1;border:none;border-radius:22px;padding:.7rem 1rem;font-family:inherit;font-size:.9rem;color:#2b1a33;min-width:0}
+  .chat-saisie input:focus{outline:2px solid #25d366}
+  .chat-saisie button{flex:none;width:44px;height:44px;border-radius:50%;border:none;background:#25d366;display:grid;place-items:center}
+  .chat-saisie svg{width:20px;fill:#fff;margin-left:2px}
 
   .apparait{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s}
   .apparait.visible{opacity:1;transform:none}
@@ -275,7 +317,9 @@
     .hero-video{width:100vw}
     .hero-boutons{flex-direction:column;align-items:center;gap:.7rem}
     .hero-boutons .btn{width:250px;text-align:center;padding:.9rem 1rem}
-    .wa{width:50px;height:50px;right:14px;bottom:14px}
+    .wa{width:54px;height:54px;right:14px;bottom:14px}
+    .chat{right:14px;bottom:80px}
+    .teaser{right:78px;bottom:20px;max-width:210px}
   }
 </style>
 </head>
@@ -450,7 +494,7 @@
       <span class="surtitre">Nous trouver</span>
       <h2 class="titre">Le salon</h2>
       <div class="ligne"><span>Adresse</span><span>À côté de la Pharmacie Radja,<br>derrière la Grande Mosquée,<br>Hann Maristes 1 — Dakar</span></div>
-      <div class="ligne"><span>WhatsApp</span><span><a href="#" id="lien-tel">+221 XX XXX XX XX</a></span></div>
+      <div class="ligne"><span>WhatsApp</span><span><a href="#" id="lien-tel">+221 78 444 52 03</a></span></div>
       <div class="ligne"><span>Lun – Ven</span><span>9h – 20h</span></div>
       <div class="ligne"><span>Samedi</span><span>9h – 21h</span></div>
       <div class="ligne"><span>Dimanche</span><span>Sur rendez-vous</span></div>
@@ -500,13 +544,41 @@
   </div>
 </aside>
 
-<a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+<div class="teaser" id="teaser" role="status"><button id="teaser-fermer" aria-label="Fermer">×</button>Bonjour 👋 Une question ou un rendez-vous ? <b>Écrivez-nous sur WhatsApp !</b></div>
+
+<div class="chat" id="chat" role="dialog" aria-label="Discuter avec Nadrey Divine Beauty sur WhatsApp">
+  <div class="chat-tete">
+    <img src="images/logo.png" alt="">
+    <div><b>Nadrey Divine Beauty</b><small>WhatsApp · +221 78 444 52 03</small></div>
+    <button class="fermer-chat" id="chat-fermer" aria-label="Fermer">×</button>
+  </div>
+  <div class="chat-corps">
+    <div class="chat-date"><span>Aujourd'hui</span></div>
+    <div class="ecrit" id="chat-ecrit"><i></i><i></i><i></i></div>
+    <div class="msg" id="chat-msg" hidden><b>Nadrey Divine Beauty</b>Bonjour 👋 Bienvenue chez Nadrey Divine Beauty ! Une question, un rendez-vous ? Écrivez-nous, la conversation continue sur WhatsApp.<span class="heure" id="chat-heure"></span></div>
+    <div class="choix" id="chat-choix" hidden>
+      <button data-texte="Bonjour Nadrey Divine Beauty, je souhaite prendre rendez-vous.">📅 Prendre rendez-vous</button>
+      <button data-texte="Bonjour Nadrey Divine Beauty, je voudrais connaître vos tarifs.">💰 Les tarifs</button>
+      <button data-texte="Bonjour Nadrey Divine Beauty, je voudrais des informations sur l'onglerie.">💅 Onglerie</button>
+      <button data-texte="Bonjour Nadrey Divine Beauty, je voudrais des informations sur les locks.">✨ Locks</button>
+      <button data-texte="Bonjour Nadrey Divine Beauty, je voudrais une coiffure pour une cérémonie.">👑 Cérémonie</button>
+    </div>
+  </div>
+  <form class="chat-saisie" id="chat-form">
+    <input id="chat-texte" placeholder="Écrivez votre message…" autocomplete="off" aria-label="Votre message">
+    <button type="submit" aria-label="Envoyer sur WhatsApp"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+  </form>
+</div>
+
+<button class="wa" id="wa" aria-label="Discuter sur WhatsApp" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.9 1.9 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.3 3.7C18.1 1.5 15.1.2 12 .2 5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.3z"/></svg>
-</a>
+  <span class="croix" aria-hidden="true">×</span>
+  <span class="notif" id="wa-notif">1</span>
+</button>
 
 <script>
-  // ⚠️ À REMPLACER : numéro WhatsApp du salon, format international sans + ni espaces (ex. 221771234567)
-  const NUMERO_WHATSAPP = "221000000000";
+  // Numéro WhatsApp du salon (format international, sans + ni espaces)
+  const NUMERO_WHATSAPP = "221784445203";
 
   // Catégories du salon (lettre du distributeur, nom, photo)
   const CATEGORIES = [["A","Tresses","tresses"],["B","Twist","twist"],["C","Locks","locks"],["D","Coiffures cérémonie","ceremonie"],["E","Onglerie","onglerie"]];
@@ -527,7 +599,34 @@
 
   const $ = id => document.getElementById(id);
   const lienWa = t => `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(t)}`;
-  $('wa').href = $('lien-wa').href = lienWa("Bonjour Nadrey Divine Beauty, je souhaite prendre rendez-vous.");
+  $('lien-wa').href = lienWa("Bonjour Nadrey Divine Beauty, je souhaite prendre rendez-vous.");
+
+  // --- Bulle de conversation WhatsApp
+  const chat = $('chat'), wa = $('wa');
+  const cacherTeaser = () => { $('teaser').classList.remove('visible'); $('wa-notif').classList.remove('visible'); sessionStorage.setItem('chatVu', '1'); };
+  function ouvrirChat(){
+    cacherTeaser(); chat.classList.add('ouvert'); wa.classList.add('actif'); wa.setAttribute('aria-expanded', 'true');
+    if (!chat.dataset.pret) {
+      chat.dataset.pret = '1';
+      $('chat-heure').textContent = new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+      setTimeout(() => { $('chat-ecrit').hidden = true; $('chat-msg').hidden = false; }, 1000);
+      setTimeout(() => { $('chat-choix').hidden = false; }, 1400);
+    }
+    if (matchMedia('(pointer:fine)').matches) setTimeout(() => $('chat-texte').focus(), 350);
+  }
+  function fermerChat(){ chat.classList.remove('ouvert'); wa.classList.remove('actif'); wa.setAttribute('aria-expanded', 'false'); }
+  wa.addEventListener('click', () => chat.classList.contains('ouvert') ? fermerChat() : ouvrirChat());
+  $('chat-fermer').addEventListener('click', fermerChat);
+  $('teaser').addEventListener('click', e => { if (e.target.id !== 'teaser-fermer') ouvrirChat(); });
+  $('teaser-fermer').addEventListener('click', cacherTeaser);
+  $('chat-choix').addEventListener('click', e => { const t = e.target.closest('button'); if (t) window.open(lienWa(t.dataset.texte), '_blank'); });
+  $('chat-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const t = $('chat-texte').value.trim() || "Bonjour Nadrey Divine Beauty !";
+    window.open(lienWa(t), '_blank'); $('chat-texte').value = '';
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerChat(); });
+  if (!sessionStorage.getItem('chatVu')) setTimeout(() => { if (!chat.classList.contains('ouvert')) { $('teaser').classList.add('visible'); $('wa-notif').classList.add('visible'); } }, 4000);
   $('lien-wa').target = "_blank";
   $('lien-tel').href = "tel:+" + NUMERO_WHATSAPP;
   $('annee').textContent = new Date().getFullYear();

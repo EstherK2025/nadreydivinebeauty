@@ -6,4 +6,4 @@ Site web du salon de coiffure Nadrey Divine Beauty — Hann Maristes 1, Dakar.
 Site statique (une page) : ouvrir `index.html` dans un navigateur, ou le publier avec GitHub Pages
 (Settings → Pages → Branch `main` / dossier racine).
 
-À personnaliser dans `index.html` : numéro WhatsApp (`NUMERO_WHATSAPP`), horaires et liens des réseaux sociaux.
+Numéro WhatsApp : `NUMERO_WHATSAPP` dans `index.html`. À compléter : horaires et liens des réseaux sociaux.
