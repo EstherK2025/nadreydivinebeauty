@@ -4,315 +4,415 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nadrey Divine Beauty — Salon de coiffure à Hann Maristes</title>
-<meta name="description" content="Nadrey Divine Beauty, salon de coiffure à Hann Maristes 1 : tresses, twists, nattes, tissages, perruques et soins. Votre beauté, notre passion !">
+<meta name="description" content="Nadrey Divine Beauty, salon de coiffure à Hann Maristes 1, Dakar : tresses, twists, nattes, tissages, perruques et soins. Votre beauté, notre passion !">
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   :root{
-    --violet:#5a1b73; --violet-fonce:#3d0f52; --violet-clair:#f4ecf8; --lilas:#e7d6f0;
-    --or:#d4a63a; --or-clair:#f3d98b; --texte:#2b1a33; --gris:#6d5f75; --blanc:#fff;
-    --rayon:18px; --ombre:0 12px 35px rgba(61,15,82,.14);
+    --nuit:#140818; --prune:#24102c; --prune-2:#341a3f; --violet:#5a1b73;
+    --or:#d9b26a; --or-clair:#f3dca4; --creme:#f7efe4; --sable:#ead9c2;
+    --texte:#efe6ee; --doux:#b9a7be;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:'Poppins',sans-serif;color:var(--texte);background:var(--blanc);line-height:1.65}
+  body{font-family:'Jost',sans-serif;font-weight:300;background:var(--nuit);color:var(--texte);line-height:1.7;overflow-x:hidden}
   img{max-width:100%;display:block}
-  a{color:inherit}
-  h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.2}
-  .conteneur{width:min(1150px,92%);margin:auto}
-  .section{padding:90px 0}
-  .surtitre{color:var(--or);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;margin-bottom:.6rem}
-  .titre{font-size:clamp(1.9rem,4vw,2.7rem);color:var(--violet);margin-bottom:1rem}
-  .centre{text-align:center}
-  .intro{max-width:640px;margin:0 auto 3rem;color:var(--gris)}
-  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.8rem;border-radius:50px;font-weight:600;text-decoration:none;border:none;cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .2s,box-shadow .2s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-or{background:linear-gradient(135deg,var(--or-clair),var(--or));color:var(--violet-fonce);box-shadow:0 8px 22px rgba(212,166,58,.4)}
-  .btn-contour{border:2px solid var(--blanc);color:var(--blanc)}
-  .btn-violet{background:var(--violet);color:var(--blanc)}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  .conteneur{width:min(1180px,90%);margin:auto}
+  .serif{font-family:'Cormorant Garamond',serif}
+  .script{font-family:'Pinyon Script',cursive;color:var(--or-clair);font-weight:400}
+  .maj{text-transform:uppercase;letter-spacing:.28em}
+  h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;text-transform:uppercase;letter-spacing:.14em;line-height:1.15}
+  .titre{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:1.2rem}
+  .surtitre{font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--or);margin-bottom:1rem;display:block}
+  .section{padding:120px 0;position:relative}
+  .btn{display:inline-block;padding:1rem 2.3rem;border:1px solid var(--or);color:var(--or-clair);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;background:transparent;transition:background .3s,color .3s}
+  .btn:hover{background:var(--or);color:var(--nuit)}
+  .btn.btn-plein{background:var(--or);color:var(--nuit);font-weight:500}
+  .btn-plein:hover{background:var(--or-clair)}
 
-  /* En-tête */
-  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
-  header.defile{background:rgba(255,255,255,.97);box-shadow:0 4px 20px rgba(0,0,0,.08)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
-  .logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
-  .logo-rond{width:50px;height:50px;border-radius:50%;background:var(--blanc);display:grid;place-items:center;padding:3px;box-shadow:0 0 0 2px var(--or)}
-  .logo-rond img{width:100%;height:100%;object-fit:contain}
-  .logo-texte{line-height:1.1;color:var(--blanc);transition:color .3s}
-  .logo-texte strong{font-family:'Playfair Display',serif;font-size:1.3rem;display:block}
-  .logo-texte span{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
-  header.defile .logo-texte{color:var(--violet)}
-  .menu{display:flex;gap:2rem;list-style:none;align-items:center}
-  .menu a{text-decoration:none;color:var(--blanc);font-weight:500;font-size:.95rem;transition:color .2s}
-  header.defile .menu a{color:var(--texte)}
-  .menu a:hover{color:var(--or)!important}
-  .menu .btn{padding:.6rem 1.3rem;color:var(--violet-fonce)!important}
-  .burger{display:none;background:none;border:none;cursor:pointer;width:32px;height:24px;position:relative}
-  .burger span{position:absolute;left:0;width:100%;height:3px;border-radius:3px;background:var(--blanc);transition:.3s}
-  header.defile .burger span{background:var(--violet)}
-  .burger span:nth-child(1){top:0}.burger span:nth-child(2){top:10px}.burger span:nth-child(3){top:20px}
+  /* ===== En-tête ===== */
+  header{position:fixed;inset:0 0 auto;z-index:40;transition:background .4s,backdrop-filter .4s}
+  header.defile{background:rgba(20,8,24,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(217,178,106,.15)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+  .logo{display:flex;align-items:center;gap:.8rem}
+  .logo img{width:46px}
+  .logo span{font-family:'Cormorant Garamond',serif;font-size:1.25rem;letter-spacing:.3em;text-transform:uppercase;color:var(--creme)}
+  .menu{display:flex;align-items:center;gap:2.3rem;list-style:none}
+  .menu a{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--doux);transition:color .2s}
+  .menu a:hover{color:var(--or-clair)}
+  .menu .btn{padding:.7rem 1.4rem;color:var(--or-clair)}
+  .sac-btn{position:relative;background:none;border:none;color:var(--or-clair);display:grid;place-items:center}
+  .sac-btn svg{width:26px;height:26px}
+  .compteur{position:absolute;top:-6px;right:-9px;background:var(--or);color:var(--nuit);font-size:.65rem;font-weight:500;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;transition:transform .3s}
+  .compteur.saute{transform:scale(1.5)}
+  .burger{display:none;background:none;border:none;width:30px;height:20px;position:relative}
+  .burger span{position:absolute;left:0;width:100%;height:1.5px;background:var(--or-clair)}
+  .burger span:nth-child(1){top:0}.burger span:nth-child(2){top:9px}.burger span:nth-child(3){top:18px}
 
-  /* Héros */
-  .hero{min-height:100vh;display:flex;align-items:center;color:var(--blanc);position:relative;overflow:hidden;
-    background:radial-gradient(circle at 80% 20%,rgba(212,166,58,.25),transparent 40%),linear-gradient(135deg,var(--violet-fonce) 0%,var(--violet) 55%,#8a3aa8 100%)}
-  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:26px 26px}
-  .hero-grille{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding-top:80px}
-  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);margin-bottom:1rem}
-  .hero h1 em{color:var(--or-clair);font-style:italic}
-  .hero p.slogan{font-family:'Playfair Display',serif;font-style:italic;font-size:1.4rem;color:var(--or-clair);margin-bottom:1rem}
-  .hero p.texte{opacity:.9;max-width:520px;margin-bottom:2rem}
-  .hero-boutons{display:flex;gap:1rem;flex-wrap:wrap}
-  .hero-image{position:relative;display:grid;place-items:center;aspect-ratio:1}
-  .hero-image::before,.hero-image::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(243,217,139,.35)}
-  .hero-image::before{inset:0}
-  .hero-image::after{inset:9%;border-style:dashed;animation:tourne 60s linear infinite}
+  /* ===== Héros : le salon aux arches ===== */
+  .hero{height:100vh;min-height:640px;position:relative;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 110%,#4a2356 0%,transparent 60%),linear-gradient(180deg,#1b0b21 0%,#2a1232 60%,#3a1b44 100%)}
+  .plafond{position:absolute;top:0;left:0;right:0;height:120px;display:flex;justify-content:space-around;padding:0 10%}
+  .spot{position:relative;width:10px;height:26px;background:#0c040e;border-radius:3px;margin-top:84px}
+  .spot::after{content:"";position:absolute;top:24px;left:50%;width:220px;height:420px;transform:translateX(-50%);
+    background:linear-gradient(180deg,rgba(243,220,164,.22),transparent 75%);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);pointer-events:none}
+  .arches{position:absolute;inset:auto 0 0 0;height:78%;display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,3vw,48px);perspective:900px}
+  .arche{position:relative;width:clamp(120px,19vw,260px);height:92%;border-radius:999px 999px 0 0;
+    background:linear-gradient(180deg,#2c1335 0%,#1a0a1f 100%);
+    box-shadow:0 0 0 2px rgba(243,220,164,.85),0 0 25px 4px rgba(217,178,106,.55),inset 0 0 60px 10px rgba(217,178,106,.18);transition:transform .2s ease-out}
+  .arche.laterale{height:74%;opacity:.75}
+  .arche.laterale.loin{height:58%;opacity:.45}
+  .arche-centre{display:grid;place-items:center;padding-bottom:20%}
+  .arche-centre img{width:72%;filter:drop-shadow(0 0 22px rgba(243,220,164,.45));animation:flotte 6s ease-in-out infinite}
+  @keyframes flotte{50%{transform:translateY(-10px)}}
+  .sol{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,#3b1d45,#24102c);border-top:1px solid rgba(217,178,106,.3)}
+  .hero-texte{position:absolute;left:0;right:0;bottom:19%;text-align:center;z-index:3;pointer-events:none}
+  .hero-texte h1{font-size:clamp(2rem,5.5vw,4.4rem);letter-spacing:.22em;color:var(--creme);text-shadow:0 4px 30px rgba(0,0,0,.6)}
+  .hero-texte .script{font-size:clamp(1.6rem,3.5vw,2.6rem);display:block;margin-top:.2rem}
+  .hero-bas{position:absolute;bottom:4%;left:0;right:0;z-index:3;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+  .hero-bas .btn:not(.btn-plein){background:rgba(20,8,24,.5);backdrop-filter:blur(4px)}
+
+  /* ===== Bienvenue ===== */
+  .bienvenue-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:5rem;align-items:center}
+  .medaillon{position:relative;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle,var(--prune-2),var(--prune) 70%);border:1px solid rgba(217,178,106,.4)}
+  .medaillon::before{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px dashed rgba(217,178,106,.3);animation:tourne 80s linear infinite}
   @keyframes tourne{to{transform:rotate(360deg)}}
-  .hero-image img{width:68%;filter:drop-shadow(0 18px 40px rgba(0,0,0,.35));position:relative}
-  .halo{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,rgba(243,217,139,.22),transparent 70%)}
-  .badge{position:absolute;bottom:6%;left:0;background:var(--blanc);color:var(--violet);padding:1rem 1.3rem;border-radius:16px;box-shadow:var(--ombre);font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:.6rem}
-  .badge b{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--or)}
+  .medaillon img{width:62%}
+  .bienvenue p{color:var(--doux);margin-bottom:1.2rem}
+  .signature{font-size:2.2rem;margin:1rem 0 2rem}
 
-  /* À propos */
-  .apropos-grille{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-  .apropos-visuel{background:linear-gradient(160deg,var(--lilas),var(--violet-clair));border-radius:var(--rayon);padding:3rem;position:relative}
-  .apropos-visuel blockquote{font-family:'Playfair Display',serif;font-size:1.6rem;font-style:italic;color:var(--violet)}
-  .apropos-visuel blockquote::before{content:"“";font-size:5rem;color:var(--or);line-height:0;display:block;margin:1.5rem 0 .8rem}
-  .atouts{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2rem}
-  .atout{display:flex;gap:.8rem;align-items:flex-start}
-  .atout i{flex:0 0 40px;height:40px;border-radius:12px;background:var(--violet-clair);display:grid;place-items:center;font-style:normal;font-size:1.2rem}
-  .atout h3{font-family:'Poppins',sans-serif;font-size:.98rem;color:var(--violet)}
-  .atout p{font-size:.85rem;color:var(--gris)}
+  /* ===== Distributeur + fauteuil ===== */
+  .boutique{background:linear-gradient(180deg,var(--nuit),var(--prune) 30%,var(--prune) 70%,var(--nuit))}
+  .boutique .entete{text-align:center;max-width:680px;margin:0 auto 4rem}
+  .boutique .entete p{color:var(--doux)}
+  .scene{display:grid;grid-template-columns:1.35fr .65fr;gap:3rem;align-items:end}
 
-  /* Services */
-  .services{background:var(--violet-clair)}
-  .cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.6rem}
-  .carte{background:var(--blanc);border-radius:var(--rayon);padding:2rem;box-shadow:var(--ombre);transition:transform .25s;border-top:4px solid var(--or)}
-  .carte:hover{transform:translateY(-6px)}
-  .carte .icone{font-size:2rem;margin-bottom:.8rem}
-  .carte h3{color:var(--violet);font-size:1.3rem;margin-bottom:.5rem}
-  .carte p{color:var(--gris);font-size:.92rem;margin-bottom:1rem}
-  .carte ul{list-style:none;font-size:.88rem}
-  .carte li{padding:.35rem 0;border-bottom:1px dashed var(--lilas)}
-  .carte li::before{content:"✦ ";color:var(--or)}
+  .machine{background:linear-gradient(160deg,var(--creme),var(--sable));border-radius:26px;padding:22px;color:var(--prune);
+    box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 -6px 0 rgba(0,0,0,.06);display:grid;grid-template-columns:1fr 190px;gap:20px}
+  .machine-titre{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:0 6px}
+  .machine-titre b{font-family:'Cormorant Garamond',serif;font-size:1.5rem;letter-spacing:.3em;font-weight:600;color:var(--violet)}
+  .machine-titre small{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:#8a7468}
+  .vitrine{background:linear-gradient(180deg,#fffaf3,#f3e6d4);border-radius:14px;padding:14px;border:1px solid #dcc8ad;
+    box-shadow:inset 0 2px 12px rgba(0,0,0,.08);position:relative;overflow:hidden}
+  .vitrine::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,transparent 30%,transparent 70%,rgba(255,255,255,.25) 100%);pointer-events:none}
+  .etagere{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-bottom:10px;margin-bottom:10px;border-bottom:3px solid #d8c2a3}
+  .etagere:last-child{margin-bottom:0}
+  .case{background:none;border:none;text-align:center;padding:6px 2px 0;border-radius:8px;transition:background .2s;color:inherit}
+  .case:hover,.case.active{background:rgba(90,27,115,.08)}
+  .flacon{height:46px;width:24px;margin:0 auto 4px;border-radius:6px 6px 4px 4px;position:relative;background:var(--c,#5a1b73);box-shadow:inset -4px 0 0 rgba(0,0,0,.15)}
+  .flacon::before{content:"";position:absolute;top:-9px;left:6px;width:12px;height:10px;border-radius:2px;background:var(--or)}
+  .flacon::after{content:"N";position:absolute;inset:14px 0 auto;font-family:'Cormorant Garamond',serif;font-size:.7rem;color:rgba(255,255,255,.85);text-align:center}
+  .case.tombe .flacon{animation:tombe .7s ease-in forwards}
+  @keyframes tombe{to{transform:translateY(240px) rotate(25deg);opacity:0}}
+  .ressort{height:7px;margin:0 6px 4px;background:repeating-linear-gradient(90deg,#b9a183 0 2px,transparent 2px 6px);border-radius:4px}
+  .case-nom{font-size:.66rem;line-height:1.25;display:block;min-height:2.5em;color:#4b3445}
+  .case-code{display:inline-block;margin-top:3px;font-size:.6rem;font-weight:500;letter-spacing:.08em;background:var(--prune);color:var(--or-clair);padding:1px 6px;border-radius:3px}
 
-  /* Ouverture */
-  .ouverture-boite{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center;background:linear-gradient(135deg,var(--violet-fonce),var(--violet));color:var(--blanc);border-radius:28px;padding:3rem;box-shadow:var(--ombre)}
-  .chiffres{display:grid;gap:1rem}
-  .chiffre{background:rgba(255,255,255,.08);border:1px solid rgba(243,217,139,.4);border-radius:18px;padding:1.3rem 1.5rem}
-  .chiffre b{display:block;font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--or-clair);line-height:1.1}
-  .chiffre span{font-size:.9rem;opacity:.9}
-  .ouverture-boite .titre{color:var(--or-clair)}
-  .ouverture-boite p{opacity:.92;margin-bottom:1rem}
-  .etiquette{display:inline-block;background:rgba(255,255,255,.12);border:1px solid var(--or);color:var(--or-clair);padding:.35rem .9rem;border-radius:30px;font-size:.8rem;margin-bottom:1rem}
+  .panneau{display:flex;flex-direction:column;gap:14px}
+  .ecran{background:#1a0d1c;border-radius:8px;padding:10px 12px;font-family:'Courier New',monospace;color:#f3dca4;font-size:.8rem;min-height:56px;box-shadow:inset 0 2px 8px rgba(0,0,0,.6)}
+  .ecran small{display:block;font-size:.58rem;letter-spacing:.2em;color:#a08a6a}
+  .clavier{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .touche{aspect-ratio:1;border-radius:50%;border:none;background:linear-gradient(180deg,#fff,#efe2cf);box-shadow:0 3px 0 #cbb291,0 4px 8px rgba(0,0,0,.12);
+    font-size:.75rem;font-weight:500;color:var(--prune);transition:transform .08s,box-shadow .08s}
+  .touche:active{transform:translateY(3px);box-shadow:0 0 0 #cbb291}
+  .touche.ok{background:linear-gradient(180deg,#7b3897,#5a1b73);color:var(--or-clair);box-shadow:0 3px 0 #3d0f52}
+  .fente{height:12px;border-radius:6px;background:#2a1a24;margin:0 20%;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+  .bac{margin-top:auto;height:64px;border-radius:10px;background:linear-gradient(180deg,#2a1a24,#3b2a33);display:grid;place-items:center;color:#a08a6a;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;box-shadow:inset 0 6px 12px rgba(0,0,0,.6)}
 
-  /* Réservation */
-  .reserv-grille{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
-  form{background:var(--blanc);border-radius:var(--rayon);padding:2.2rem;box-shadow:var(--ombre);display:grid;gap:1rem}
-  label{font-size:.85rem;font-weight:500;color:var(--violet);display:block;margin-bottom:.3rem}
-  input,select,textarea{width:100%;padding:.85rem 1rem;border:1.5px solid var(--lilas);border-radius:12px;font-family:inherit;font-size:.95rem;background:#fdfbfe;transition:border-color .2s}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--violet)}
-  .deux{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-  .infos{display:grid;gap:1.2rem}
-  .info{display:flex;gap:1rem;background:var(--violet-clair);padding:1.3rem;border-radius:16px}
-  .info i{font-style:normal;font-size:1.5rem}
-  .info h3{font-family:'Poppins',sans-serif;font-size:1rem;color:var(--violet)}
-  .info p{font-size:.9rem;color:var(--gris)}
-  .horaires{width:100%;font-size:.9rem;border-collapse:collapse;color:var(--gris)}
-  .horaires td{padding:.2rem 0}
-  .horaires td:last-child{text-align:right;font-weight:500;color:var(--texte)}
-  .carte-map{border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre);height:320px;margin-top:1.2rem}
-  .carte-map iframe{width:100%;height:100%;border:0}
+  .coin-fauteuil{text-align:center;position:relative}
+  .alcove{position:relative;border-radius:999px 999px 18px 18px;padding:90px 20px 24px;
+    background:radial-gradient(ellipse at 50% 30%,rgba(243,220,164,.18),transparent 70%),linear-gradient(180deg,#3a1b44,#24102c);
+    box-shadow:0 0 0 2px rgba(243,220,164,.8),0 0 30px 4px rgba(217,178,106,.45)}
+  .alcove .script{font-size:2rem;display:block;line-height:1}
+  .alcove .maj{font-size:.6rem;color:var(--doux);display:block;margin-bottom:.5rem}
+  .fauteuil{background:none;border:none;width:100%;max-width:230px;margin:auto;display:block;transition:transform .3s}
+  .fauteuil:hover{transform:translateY(-6px) rotate(-2deg)}
+  .fauteuil svg{width:100%;height:auto;filter:drop-shadow(0 18px 20px rgba(0,0,0,.45))}
+  .indice{margin-top:1rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
+  .indice::before{content:"↑ "}
 
-  /* Pied */
-  footer{background:var(--violet-fonce);color:rgba(255,255,255,.8);padding:3rem 0 1.5rem;text-align:center}
-  footer .logo{justify-content:center;margin-bottom:1rem}
-  footer .logo-texte{color:var(--blanc)}
-  footer .slogan{font-family:'Playfair Display',serif;font-style:italic;color:var(--or-clair);margin-bottom:1.5rem}
-  .reseaux{display:flex;gap:1rem;justify-content:center;margin-bottom:2rem}
-  .reseaux a{width:42px;height:42px;border-radius:50%;border:1px solid var(--or);display:grid;place-items:center;text-decoration:none;color:var(--or-clair);font-weight:600;transition:background .2s}
-  .reseaux a:hover{background:var(--or);color:var(--violet-fonce)}
-  footer small{display:block;border-top:1px solid rgba(255,255,255,.12);padding-top:1.2rem;font-size:.8rem}
+  /* ===== Galerie en arches ===== */
+  .galerie-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}
+  .cadre{aspect-ratio:3/4.4;border-radius:999px 999px 6px 6px;overflow:hidden;position:relative;border:1px solid rgba(217,178,106,.45);
+    background:linear-gradient(160deg,var(--prune-2),var(--prune))}
+  .cadre:nth-child(even){margin-top:3rem}
+  .cadre img{width:100%;height:100%;object-fit:cover}
+  .cadre .vide{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1rem;
+    background:repeating-linear-gradient(135deg,rgba(217,178,106,.05) 0 2px,transparent 2px 14px)}
+  .cadre .vide img{width:40%;height:auto;opacity:.35;margin:0 auto .8rem}
+  .cadre figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.2rem .8rem;text-align:center;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;
+    background:linear-gradient(0deg,rgba(20,8,24,.9),transparent);color:var(--or-clair)}
 
-  .whatsapp-flottant{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 25px rgba(0,0,0,.25);z-index:60;transition:transform .2s}
-  .whatsapp-flottant:hover{transform:scale(1.08)}
-  .whatsapp-flottant svg{width:32px;height:32px;fill:#fff}
+  /* ===== Infos ===== */
+  .infos-grille{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  .ligne{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-bottom:1px solid rgba(217,178,106,.18);font-size:.95rem}
+  .ligne span:first-child{color:var(--doux);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;padding-top:.2rem}
+  .ligne span:last-child{text-align:right}
+  .carte-map{border-radius:999px 999px 10px 10px;overflow:hidden;height:440px;border:1px solid rgba(217,178,106,.4);background:var(--prune)}
+  .carte-map iframe{width:100%;height:100%;border:0;filter:grayscale(.6) sepia(.25) hue-rotate(240deg) brightness(.85)}
 
-  .apparait{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+  footer{border-top:1px solid rgba(217,178,106,.15);padding:4rem 0 2rem;text-align:center}
+  footer img{width:70px;margin:0 auto 1rem}
+  footer .nom{font-family:'Cormorant Garamond',serif;letter-spacing:.35em;text-transform:uppercase;font-size:1.3rem}
+  footer .script{font-size:1.7rem;display:block;margin:.3rem 0 1.5rem}
+  .reseaux{display:flex;justify-content:center;gap:2rem;margin-bottom:2.5rem}
+  .reseaux a{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--doux)}
+  .reseaux a:hover{color:var(--or-clair)}
+  footer small{color:#6f5f75;font-size:.72rem;letter-spacing:.1em}
+
+  /* ===== Tiroir réservation ===== */
+  .voile{position:fixed;inset:0;background:rgba(10,4,12,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:70}
+  .voile.ouvert{opacity:1;pointer-events:auto}
+  .tiroir{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--creme);color:var(--prune);z-index:80;
+    transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+  .tiroir.ouvert{transform:none}
+  .tiroir-tete{padding:1.6rem 1.8rem;border-bottom:1px solid #e2d2bd;display:flex;justify-content:space-between;align-items:center}
+  .tiroir-tete h3{font-size:1.4rem;letter-spacing:.18em}
+  .fermer{background:none;border:none;font-size:1.6rem;color:var(--prune);line-height:1}
+  .tiroir-corps{flex:1;overflow:auto;padding:1.4rem 1.8rem}
+  .barre{font-size:.75rem;color:#7a6470;margin-bottom:1rem}
+  .barre div{height:4px;background:#e6d6c1;border-radius:2px;margin-top:.4rem;overflow:hidden}
+  .barre i{display:block;height:100%;background:var(--or);transition:width .4s}
+  .article{display:flex;align-items:center;gap:1rem;padding:.9rem 0;border-bottom:1px solid #ebdcc8}
+  .article .flacon{margin:0;height:40px;width:20px;flex:none}
+  .article .flacon::before{left:4px}
+  .article b{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;display:block;line-height:1.1}
+  .article small{font-size:.7rem;color:#8a7468;letter-spacing:.1em}
+  .article button{margin-left:auto;background:none;border:1px solid #d7c3a8;border-radius:50%;width:28px;height:28px;color:#8a7468}
+  .vide-panier{text-align:center;color:#8a7468;padding:2rem 0;font-size:.9rem}
+  .tiroir form{display:grid;gap:.8rem;margin-top:1.4rem}
+  .tiroir label{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:#7a6470;display:block;margin-bottom:.25rem}
+  .tiroir input,.tiroir textarea{width:100%;padding:.8rem .9rem;border:1px solid #dcc8ad;border-radius:8px;background:#fffaf3;font-family:inherit;font-size:.92rem;color:var(--prune)}
+  .tiroir input:focus,.tiroir textarea:focus{outline:none;border-color:var(--violet)}
+  .deux{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+  .tiroir-pied{padding:1.3rem 1.8rem;border-top:1px solid #e2d2bd}
+  .tiroir-pied button{width:100%;padding:1.05rem;border:none;border-radius:40px;background:var(--prune);color:var(--or-clair);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase}
+  .tiroir-pied button:hover{background:var(--violet)}
+  .tiroir-pied p{font-size:.68rem;color:#8a7468;text-align:center;margin-top:.6rem}
+
+  .wa{position:fixed;right:22px;bottom:22px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .wa svg{width:30px;fill:#fff}
+
+  .apparait{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s}
   .apparait.visible{opacity:1;transform:none}
 
-  @media(max-width:900px){
-    .hero-grille,.apropos-grille,.ouverture-boite,.reserv-grille{grid-template-columns:1fr}
-    .hero-image{max-width:420px;margin:auto}
-    .burger{display:block}
-    .menu{position:fixed;top:78px;left:0;right:0;background:var(--blanc);flex-direction:column;padding:1.5rem;gap:1.2rem;box-shadow:0 10px 20px rgba(0,0,0,.1);transform:translateY(-150%);transition:transform .35s;z-index:-1}
-    .menu.ouvert{transform:none}
-    .menu a{color:var(--texte)}
-    .section{padding:70px 0}
-    .ouverture-boite{padding:2rem}
+  @media(max-width:980px){
+    .scene{grid-template-columns:1fr}
+    .coin-fauteuil{max-width:340px;margin:auto}
+    .bienvenue-grille,.infos-grille{grid-template-columns:1fr;gap:3rem}
+    .medaillon{max-width:320px;margin:auto}
+    .galerie-grille{grid-template-columns:repeat(2,1fr)}
   }
-  @media(max-width:520px){.atouts,.deux{grid-template-columns:1fr}.badge{left:8px}}
+  @media(max-width:820px){
+    .burger{display:block}
+    .menu{position:fixed;top:84px;left:0;right:0;flex-direction:column;background:rgba(20,8,24,.97);padding:2rem;gap:1.6rem;transform:translateY(-130%);transition:transform .4s}
+    .menu.ouvert{transform:none}
+    .nav-droite{display:flex;align-items:center;gap:1.4rem}
+  }
+  @media(max-width:640px){
+    .machine{grid-template-columns:1fr}
+    .panneau{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+    .panneau .ecran{grid-column:1/-1}
+    .fente,.bac{display:none}
+    .arche.laterale.loin{display:none}
+    .section{padding:90px 0}
+    .logo span{font-size:1rem}
+    .hero-texte{bottom:30%}
+    .arche-centre{place-items:start center;padding:28% 0 0}
+    .hero-bas{flex-direction:column;align-items:center;gap:.7rem;bottom:5%}
+    .hero-bas .btn{width:250px;text-align:center;padding:.9rem 1rem}
+    .wa{width:50px;height:50px;right:14px;bottom:14px}
+  }
 </style>
 </head>
 <body>
 
 <header id="entete">
   <div class="conteneur nav">
-    <a href="#accueil" class="logo">
-      <div class="logo-rond"><img src="images/logo.png" alt=""></div>
-      <div class="logo-texte"><strong>Nadrey</strong><span>Divine Beauty</span></div>
-    </a>
-    <ul class="menu" id="menu">
-      <li><a href="#apropos">Le salon</a></li>
-      <li><a href="#services">Prestations</a></li>
-      <li><a href="#ouverture">Actualité</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="#contact" class="btn btn-or">Prendre RDV</a></li>
-    </ul>
-    <button class="burger" id="burger" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    <a href="#accueil" class="logo"><img src="images/logo-or.png" alt="Logo Nadrey Divine Beauty"><span>Nadrey</span></a>
+    <div class="nav-droite" style="display:flex;align-items:center;gap:2.3rem">
+      <ul class="menu" id="menu">
+        <li><a href="#bienvenue">Le salon</a></li>
+        <li><a href="#prestations">Prestations</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#infos">Infos</a></li>
+        <li><a href="#prestations" class="btn">Réserver</a></li>
+      </ul>
+      <button class="sac-btn" id="sac-btn" aria-label="Ma sélection">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="compteur" id="compteur">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
+<!-- ===== Héros ===== -->
 <section class="hero" id="accueil">
-  <div class="conteneur hero-grille">
-    <div>
-      <p class="surtitre">Salon de coiffure · Hann Maristes 1</p>
-      <h1>Révélez votre <em>beauté divine</em></h1>
-      <p class="slogan">Votre beauté, notre passion !</p>
-      <p class="texte">Tresses, twists, nattes, tissages et soins capillaires : notre équipe sublime vos cheveux avec soin et créativité, dans un espace chaleureux pensé pour vous.</p>
-      <div class="hero-boutons">
-        <a href="#contact" class="btn btn-or">Réserver maintenant</a>
-        <a href="#services" class="btn btn-contour">Nos prestations</a>
-      </div>
-    </div>
-    <div class="hero-image">
-      <div class="halo"></div>
-      <img src="images/logo-or.png" alt="Logo Nadrey Divine Beauty">
-      <div class="badge"><b>✦</b> Nouveau salon<br>à Hann Maristes</div>
+  <div class="plafond"><div class="spot"></div><div class="spot"></div><div class="spot"></div><div class="spot"></div></div>
+  <div class="arches" id="arches">
+    <div class="arche laterale loin" data-p="-.6"></div>
+    <div class="arche laterale" data-p="-.35"></div>
+    <div class="arche arche-centre" data-p="0"><img src="images/logo-or.png" alt=""></div>
+    <div class="arche laterale" data-p=".35"></div>
+    <div class="arche laterale loin" data-p=".6"></div>
+  </div>
+  <div class="sol"></div>
+  <div class="hero-texte">
+    <h1>Nadrey Divine Beauty</h1>
+    <span class="script">Votre beauté, notre passion !</span>
+  </div>
+  <div class="hero-bas">
+    <a href="#prestations" class="btn btn-plein">Réserver un fauteuil</a>
+    <a href="#bienvenue" class="btn">Découvrir le salon</a>
+  </div>
+</section>
+
+<!-- ===== Bienvenue ===== -->
+<section class="section" id="bienvenue">
+  <div class="conteneur bienvenue-grille">
+    <div class="medaillon apparait"><img src="images/logo-or.png" alt=""></div>
+    <div class="bienvenue apparait">
+      <span class="surtitre">Salon de coiffure · Hann Maristes 1</span>
+      <h2 class="titre">Bienvenue chez<br>Nadrey Divine Beauty</h2>
+      <p>Bienvenue dans notre nouvel espace beauté, à côté de la Pharmacie Radja, derrière la Grande Mosquée de Hann Maristes 1. Ici, chaque cliente est reçue comme une reine.</p>
+      <p>Tresses, twists, nattes, tissages ou soins : nous prenons le temps de vous écouter, de vous conseiller et de créer la coiffure qui vous ressemble, avec des mèches et des produits choisis avec soin.</p>
+      <span class="script signature">L'équipe Nadrey</span><br>
+      <a href="#prestations" class="btn">Prendre rendez-vous</a>
     </div>
   </div>
 </section>
 
-<section class="section" id="apropos">
-  <div class="conteneur apropos-grille">
-    <div class="apropos-visuel apparait">
-      <blockquote>Chaque cliente mérite de repartir en se sentant reine.</blockquote>
-      <p style="margin-top:1rem;color:var(--gris)">— L'équipe Nadrey Divine Beauty</p>
+<!-- ===== Distributeur de beauté + fauteuil ===== -->
+<section class="section boutique" id="prestations">
+  <div class="conteneur">
+    <div class="entete apparait">
+      <span class="surtitre">Nos prestations</span>
+      <h2 class="titre">Le distributeur de beauté</h2>
+      <p>Choisissez vos prestations dans le distributeur : touchez une case ou tapez son code (par exemple <b style="color:var(--or-clair)">A1</b>). Ensuite, cliquez sur le fauteuil pour réserver. Tarifs sur demande, selon la longueur et le modèle.</p>
     </div>
+
+    <div class="scene">
+      <div class="machine apparait">
+        <div class="machine-titre"><b>NADREY</b><small>Divine Beauty · Sélection</small></div>
+        <div class="vitrine" id="vitrine"></div>
+        <div class="panneau">
+          <div class="ecran"><small>NADREY · SELECT</small><span id="ecran">ENTREZ UN CODE</span></div>
+          <div class="clavier" id="clavier"></div>
+          <div class="fente"></div>
+          <div class="bac">Pousser</div>
+        </div>
+      </div>
+
+      <div class="coin-fauteuil apparait">
+        <div class="alcove">
+          <span class="script">Réserver un fauteuil</span>
+          <span class="maj">Touchez le fauteuil</span>
+          <button class="fauteuil" id="fauteuil" aria-label="Réserver un fauteuil">
+            <svg viewBox="0 0 200 230">
+              <defs>
+                <linearGradient id="cuir" x1="0" x2="1"><stop offset="0" stop-color="#7b3897"/><stop offset=".55" stop-color="#5a1b73"/><stop offset="1" stop-color="#3d0f52"/></linearGradient>
+                <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#8d7a5a"/><stop offset=".45" stop-color="#f3dca4"/><stop offset="1" stop-color="#a88a52"/></linearGradient>
+              </defs>
+              <ellipse cx="100" cy="214" rx="62" ry="10" fill="url(#chrome)"/>
+              <rect x="93" y="150" width="14" height="62" rx="4" fill="url(#chrome)"/>
+              <rect x="60" y="150" width="80" height="8" rx="4" fill="url(#chrome)"/>
+              <path d="M52 30 Q100 -6 148 30 L146 112 Q100 122 54 112 Z" fill="url(#cuir)"/>
+              <path d="M70 34 Q100 12 130 34 M70 60 Q100 46 130 60 M70 86 Q100 74 130 86" stroke="rgba(243,220,164,.35)" stroke-width="2" fill="none"/>
+              <rect x="40" y="108" width="120" height="40" rx="18" fill="url(#cuir)"/>
+              <rect x="28" y="92" width="22" height="44" rx="10" fill="#3d0f52"/>
+              <rect x="150" y="92" width="22" height="44" rx="10" fill="#3d0f52"/>
+              <rect x="80" y="2" width="40" height="18" rx="9" fill="#3d0f52"/>
+            </svg>
+          </button>
+        </div>
+        <p class="indice">Votre sélection vous attend</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Galerie ===== -->
+<section class="section" id="galerie">
+  <div class="conteneur">
+    <div style="text-align:center" class="apparait">
+      <span class="surtitre">Galerie</span>
+      <h2 class="titre">Nos réalisations</h2>
+      <p style="color:var(--doux);max-width:560px;margin:auto">Un aperçu du travail de l'équipe. Retrouvez toutes nos créations sur nos réseaux.</p>
+    </div>
+    <!-- Pour mettre une photo : remplacer le bloc <div class="vide">…</div> par <img src="images/photo1.jpg" alt="…"> -->
+    <div class="galerie-grille">
+      <figure class="cadre apparait"><div class="vide"><div><img src="images/logo-or.png" alt=""></div></div><figcaption>Twists</figcaption></figure>
+      <figure class="cadre apparait"><div class="vide"><div><img src="images/logo-or.png" alt=""></div></div><figcaption>Box braids</figcaption></figure>
+      <figure class="cadre apparait"><div class="vide"><div><img src="images/logo-or.png" alt=""></div></div><figcaption>Nattes</figcaption></figure>
+      <figure class="cadre apparait"><div class="vide"><div><img src="images/logo-or.png" alt=""></div></div><figcaption>Cérémonie</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Infos ===== -->
+<section class="section" id="infos" style="background:var(--prune)">
+  <div class="conteneur infos-grille">
     <div class="apparait">
-      <p class="surtitre">Le salon</p>
-      <h2 class="titre">Un nouvel espace beauté, rien que pour vous</h2>
-      <p style="color:var(--gris)">Nadrey Divine Beauty vous accueille dans son nouveau local, à côté de la Pharmacie Radja, derrière la Grande Mosquée de Hann Maristes 1. Que vous cherchiez une coiffure protectrice, un style pour un grand événement ou simplement un moment de détente, nous prenons le temps de vous écouter et de vous conseiller.</p>
-      <div class="atouts">
-        <div class="atout"><i>✂️</i><div><h3>Savoir-faire</h3><p>Des coiffeuses passionnées et expérimentées</p></div></div>
-        <div class="atout"><i>💜</i><div><h3>Accueil</h3><p>Un cadre chaleureux et soigné</p></div></div>
-        <div class="atout"><i>✨</i><div><h3>Qualité</h3><p>Mèches et produits sélectionnés</p></div></div>
-        <div class="atout"><i>👑</i><div><h3>Sur mesure</h3><p>Un style adapté à chaque visage</p></div></div>
+      <span class="surtitre">Nous trouver</span>
+      <h2 class="titre">Le salon</h2>
+      <div class="ligne"><span>Adresse</span><span>À côté de la Pharmacie Radja,<br>derrière la Grande Mosquée,<br>Hann Maristes 1 — Dakar</span></div>
+      <div class="ligne"><span>WhatsApp</span><span><a href="#" id="lien-tel">+221 XX XXX XX XX</a></span></div>
+      <div class="ligne"><span>Lun – Ven</span><span>9h – 20h</span></div>
+      <div class="ligne"><span>Samedi</span><span>9h – 21h</span></div>
+      <div class="ligne"><span>Dimanche</span><span>Sur rendez-vous</span></div>
+      <div style="margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap">
+        <a href="#prestations" class="btn btn-plein">Réserver</a>
+        <a href="#" class="btn" id="lien-wa">Écrire sur WhatsApp</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section services" id="services">
-  <div class="conteneur">
-    <div class="centre">
-      <p class="surtitre">Prestations</p>
-      <h2 class="titre">Nos services</h2>
-      <p class="intro">Des coiffures tendance aux soins réparateurs, découvrez tout ce que nous proposons. Tarifs sur demande, selon la longueur et le modèle choisi.</p>
-    </div>
-    <div class="cartes">
-      <div class="carte apparait"><div class="icone">🧶</div><h3>Tresses &amp; twists</h3><p>Des coiffures protectrices élégantes et durables.</p>
-        <ul><li>Box braids</li><li>Twists / vanilles</li><li>Passion &amp; kinky twists</li><li>Knotless braids</li></ul></div>
-      <div class="carte apparait"><div class="icone">🌀</div><h3>Nattes &amp; tissages</h3><p>Des styles nets, du quotidien aux grandes occasions.</p>
-        <ul><li>Nattes collées</li><li>Cornrows stylisés</li><li>Tissage (closure / frontal)</li><li>Pose de perruque</li></ul></div>
-      <div class="carte apparait"><div class="icone">💧</div><h3>Soins capillaires</h3><p>Pour des cheveux forts, hydratés et en bonne santé.</p>
-        <ul><li>Shampoing &amp; soin profond</li><li>Défrisage</li><li>Brushing &amp; mise en plis</li><li>Coloration</li></ul></div>
-      <div class="carte apparait"><div class="icone">👑</div><h3>Occasions spéciales</h3><p>Mariages, baptêmes, fêtes : soyez la plus belle.</p>
-        <ul><li>Chignons &amp; coiffures de mariée</li><li>Coiffures de cérémonie</li><li>Coiffure enfant</li><li>Conseil personnalisé</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="ouverture">
-  <div class="conteneur">
-    <div class="ouverture-boite apparait">
-      <div>
-        <span class="etiquette">Actualité · Décembre 2026</span>
-        <h2 class="titre">Merci pour notre grande ouverture !</h2>
-        <p>Du samedi 5 au samedi 12 décembre 2026, vous avez été nombreuses à découvrir notre nouveau salon et à profiter de <strong>20 % de réduction sur la main d'œuvre</strong>. Merci pour votre confiance et votre accueil !</p>
-        <p>Notre équipe continue de vous recevoir dans notre nouvel espace beauté. Suivez-nous pour ne manquer aucune prochaine offre.</p>
-        <a href="#contact" class="btn btn-or">Prendre rendez-vous</a>
-      </div>
-      <div class="chiffres">
-        <div class="chiffre"><b>20 %</b><span>de réduction sur la main d'œuvre pendant l'ouverture</span></div>
-        <div class="chiffre"><b>5 → 12 déc.</b><span>Une semaine de fête pour inaugurer le salon</span></div>
-        <div class="chiffre"><b>Hann Maristes 1</b><span>Notre nouveau local, derrière la Grande Mosquée</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="contact" style="background:var(--violet-clair)">
-  <div class="conteneur">
-    <div class="centre">
-      <p class="surtitre">Rendez-vous</p>
-      <h2 class="titre">Réservez votre moment beauté</h2>
-      <p class="intro">Remplissez le formulaire : votre demande s'ouvre directement dans WhatsApp, et nous vous confirmons le créneau rapidement.</p>
-    </div>
-    <div class="reserv-grille">
-      <form id="formulaire">
-        <div class="deux">
-          <div><label for="nom">Nom complet</label><input id="nom" required placeholder="Votre nom"></div>
-          <div><label for="tel">Téléphone</label><input id="tel" type="tel" required placeholder="77 000 00 00"></div>
-        </div>
-        <div><label for="prestation">Prestation souhaitée</label>
-          <select id="prestation" required>
-            <option value="">— Choisir —</option>
-            <option>Tresses / Box braids</option><option>Twists / Vanilles</option><option>Nattes collées</option>
-            <option>Tissage / Perruque</option><option>Soin capillaire</option><option>Coiffure de cérémonie</option><option>Autre</option>
-          </select></div>
-        <div class="deux">
-          <div><label for="date">Date souhaitée</label><input id="date" type="date" required></div>
-          <div><label for="heure">Heure</label><input id="heure" type="time" required></div>
-        </div>
-        <div><label for="message">Précisions (longueur, couleur…)</label><textarea id="message" rows="3" placeholder="Ex. : twists longueur taille, ombré cuivré"></textarea></div>
-        <button type="submit" class="btn btn-violet" style="justify-content:center">Envoyer ma demande sur WhatsApp</button>
-      </form>
-
-      <div>
-        <div class="infos">
-          <div class="info"><i>📍</i><div><h3>Adresse</h3><p>À côté de la Pharmacie Radja,<br>derrière la Grande Mosquée, Hann Maristes 1 — Dakar</p></div></div>
-          <div class="info"><i>📞</i><div><h3>Téléphone / WhatsApp</h3><p><a href="tel:+221000000000" id="lien-tel">+221 XX XXX XX XX</a></p></div></div>
-          <div class="info"><i>🕘</i><div style="flex:1"><h3>Horaires</h3>
-            <table class="horaires">
-              <tr><td>Lundi – Vendredi</td><td>9h – 20h</td></tr>
-              <tr><td>Samedi</td><td>9h – 21h</td></tr>
-              <tr><td>Dimanche</td><td>Sur rendez-vous</td></tr>
-            </table></div></div>
-        </div>
-        <div class="carte-map">
-          <iframe title="Localisation du salon" loading="lazy" src="https://www.google.com/maps?q=Pharmacie+Radja+Hann+Maristes+Dakar&output=embed"></iframe>
-        </div>
-      </div>
+    <div class="carte-map apparait">
+      <iframe title="Localisation du salon" loading="lazy" src="https://www.google.com/maps?q=Pharmacie+Radja+Hann+Maristes+Dakar&output=embed"></iframe>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="conteneur">
-    <a href="#accueil" class="logo"><img src="images/logo-or.png" alt="" style="width:64px"><div class="logo-texte"><strong>Nadrey</strong><span>Divine Beauty</span></div></a>
-    <p class="slogan">Votre beauté, notre passion !</p>
-    <div class="reseaux">
-      <a href="#" aria-label="Instagram">IG</a>
-      <a href="#" aria-label="Facebook">f</a>
-      <a href="#" aria-label="TikTok">TT</a>
-    </div>
+    <img src="images/logo-or.png" alt="">
+    <div class="nom">Nadrey Divine Beauty</div>
+    <span class="script">Votre beauté, notre passion !</span>
+    <div class="reseaux"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a></div>
     <small>© <span id="annee"></span> Nadrey Divine Beauty · Hann Maristes 1, Dakar</small>
   </div>
 </footer>
 
-<a class="whatsapp-flottant" id="wa-flottant" href="#" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp">
+<!-- ===== Tiroir : ma sélection + réservation ===== -->
+<div class="voile" id="voile"></div>
+<aside class="tiroir" id="tiroir" aria-label="Ma sélection">
+  <div class="tiroir-tete"><h3>Ma sélection</h3><button class="fermer" id="fermer" aria-label="Fermer">×</button></div>
+  <div class="tiroir-corps">
+    <div class="barre" id="barre"></div>
+    <div id="articles"></div>
+    <form id="formulaire">
+      <div class="deux">
+        <div><label for="nom">Nom</label><input id="nom" required></div>
+        <div><label for="tel">Téléphone</label><input id="tel" type="tel" required placeholder="77 000 00 00"></div>
+      </div>
+      <div class="deux">
+        <div><label for="date">Date</label><input id="date" type="date" required></div>
+        <div><label for="heure">Heure</label><input id="heure" type="time" required></div>
+      </div>
+      <div><label for="message">Précisions</label><textarea id="message" rows="2" placeholder="Longueur, couleur, modèle…"></textarea></div>
+    </form>
+  </div>
+  <div class="tiroir-pied">
+    <button type="submit" form="formulaire">Confirmer sur WhatsApp</button>
+    <p>Votre demande s'ouvre dans WhatsApp. Nous vous confirmons le créneau rapidement.</p>
+  </div>
+</aside>
+
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.9 1.9 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.3 3.7C18.1 1.5 15.1.2 12 .2 5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.3z"/></svg>
 </a>
 
@@ -320,30 +420,116 @@
   // ⚠️ À REMPLACER : numéro WhatsApp du salon, format international sans + ni espaces (ex. 221771234567)
   const NUMERO_WHATSAPP = "221000000000";
 
-  const lienWa = (texte) => `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(texte)}`;
-  document.getElementById('wa-flottant').href = lienWa("Bonjour Nadrey Divine Beauty, je souhaite prendre rendez-vous.");
-  document.getElementById('lien-tel').href = "tel:+" + NUMERO_WHATSAPP;
-  document.getElementById('annee').textContent = new Date().getFullYear();
-  document.getElementById('date').min = new Date().toISOString().split('T')[0];
+  // Prestations du distributeur : [code, nom, catégorie, couleur du flacon]
+  const PRESTATIONS = [
+    ["A1","Box braids","Tresses","#5a1b73"],["A2","Knotless braids","Tresses","#6f2a8a"],["A3","Twists / vanilles","Tresses","#843a9f"],["A4","Passion twists","Tresses","#9a4fb3"],
+    ["B1","Nattes collées","Nattes & tissages","#b0743a"],["B2","Cornrows stylisés","Nattes & tissages","#c4884a"],["B3","Tissage","Nattes & tissages","#a3622c"],["B4","Pose de perruque","Nattes & tissages","#8c5224"],
+    ["C1","Shampoing & soin","Soins","#c79a52"],["C2","Défrisage","Soins","#d9b26a"],["C3","Brushing","Soins","#b8893f"],["C4","Coloration","Soins","#a77a33"],
+    ["D1","Coiffure de mariée","Occasions","#3d0f52"],["D2","Cérémonie","Occasions","#4b1663"],["D3","Coiffure enfant","Occasions","#d08a9e"],["D4","Conseil perso","Occasions","#7a5a8a"]
+  ];
 
-  const entete = document.getElementById('entete');
-  const majEntete = () => entete.classList.toggle('defile', window.scrollY > 40);
-  window.addEventListener('scroll', majEntete); majEntete();
+  const $ = id => document.getElementById(id);
+  const lienWa = t => `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(t)}`;
+  $('wa').href = $('lien-wa').href = lienWa("Bonjour Nadrey Divine Beauty, je souhaite prendre rendez-vous.");
+  $('lien-wa').target = "_blank";
+  $('lien-tel').href = "tel:+" + NUMERO_WHATSAPP;
+  $('annee').textContent = new Date().getFullYear();
+  $('date').min = new Date().toISOString().split('T')[0];
 
-  const menu = document.getElementById('menu');
-  document.getElementById('burger').addEventListener('click', () => { menu.classList.toggle('ouvert'); entete.classList.add('defile'); });
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('ouvert')));
+  // --- Construction de la vitrine
+  const vitrine = $('vitrine');
+  ["A","B","C","D"].forEach(l => {
+    const et = document.createElement('div'); et.className = 'etagere';
+    PRESTATIONS.filter(p => p[0][0] === l).forEach(([code, nom, , coul]) => {
+      const b = document.createElement('button');
+      b.className = 'case'; b.dataset.code = code;
+      b.innerHTML = `<div class="flacon" style="--c:${coul}"></div><div class="ressort"></div><span class="case-nom">${nom}</span><span class="case-code">${code}</span>`;
+      b.addEventListener('click', () => choisir(code));
+      et.appendChild(b);
+    });
+    vitrine.appendChild(et);
+  });
 
-  document.getElementById('formulaire').addEventListener('submit', e => {
+  // --- Clavier
+  let saisie = "";
+  const ecran = $('ecran');
+  ["A","B","C","D","1","2","3","4","⌫","OK"].forEach(k => {
+    const t = document.createElement('button');
+    t.className = 'touche' + (k === "OK" ? " ok" : ""); t.textContent = k;
+    if (k === "OK") t.style.gridColumn = "span 2", t.style.aspectRatio = "auto", t.style.borderRadius = "30px";
+    if (k === "⌫") t.style.gridColumn = "span 2", t.style.aspectRatio = "auto", t.style.borderRadius = "30px";
+    t.addEventListener('click', () => touche(k));
+    $('clavier').appendChild(t);
+  });
+  function touche(k){
+    if (k === "⌫") saisie = "";
+    else if (k === "OK") { const p = PRESTATIONS.find(p => p[0] === saisie); if (p) choisir(saisie); else ecran.textContent = "CODE INCONNU"; saisie = ""; return; }
+    else if (/[A-D]/.test(k)) saisie = k;
+    else if (saisie.length === 1) saisie += k;
+    ecran.textContent = saisie ? "CODE : " + saisie : "ENTREZ UN CODE";
+  }
+
+  // --- Sélection
+  const selection = new Set();
+  function choisir(code){
+    const p = PRESTATIONS.find(p => p[0] === code);
+    const c = vitrine.querySelector(`[data-code="${code}"]`);
+    if (selection.has(code)) { ecran.textContent = p[1].toUpperCase() + " ✓ DÉJÀ CHOISI"; return; }
+    selection.add(code);
+    ecran.textContent = code + " · " + p[1].toUpperCase();
+    c.classList.add('active','tombe');
+    setTimeout(() => c.classList.remove('tombe'), 900);
+    majPanier();
+    const cpt = $('compteur'); cpt.classList.add('saute'); setTimeout(() => cpt.classList.remove('saute'), 300);
+  }
+  function majPanier(){
+    $('compteur').textContent = selection.size;
+    const n = selection.size;
+    $('barre').innerHTML = n ? `${n} prestation${n>1?'s':''} choisie${n>1?'s':''} · tarifs confirmés au salon<div><i style="width:${Math.min(100,n*34)}%"></i></div>`
+                             : `Choisissez vos prestations dans le distributeur<div><i style="width:0"></i></div>`;
+    $('articles').innerHTML = n ? [...selection].map(code => {
+      const [, nom, cat, coul] = PRESTATIONS.find(p => p[0] === code);
+      return `<div class="article"><div class="flacon" style="--c:${coul}"></div><div><b>${nom}</b><small>${code} · ${cat}</small></div><button data-retire="${code}" aria-label="Retirer">−</button></div>`;
+    }).join('') : `<p class="vide-panier">Votre sélection est vide.<br>Vous pouvez aussi réserver directement et préciser votre envie ci-dessous.</p>`;
+    vitrine.querySelectorAll('.case').forEach(c => c.classList.toggle('active', selection.has(c.dataset.code)));
+  }
+  $('articles').addEventListener('click', e => { const c = e.target.dataset.retire; if (c) { selection.delete(c); majPanier(); } });
+  majPanier();
+
+  // --- Tiroir
+  const ouvrir = () => { $('tiroir').classList.add('ouvert'); $('voile').classList.add('ouvert'); };
+  const fermer = () => { $('tiroir').classList.remove('ouvert'); $('voile').classList.remove('ouvert'); };
+  $('fauteuil').addEventListener('click', ouvrir);
+  $('sac-btn').addEventListener('click', ouvrir);
+  $('fermer').addEventListener('click', fermer);
+  $('voile').addEventListener('click', fermer);
+  document.addEventListener('keydown', e => e.key === "Escape" && fermer());
+
+  $('formulaire').addEventListener('submit', e => {
     e.preventDefault();
-    const v = id => document.getElementById(id).value.trim();
+    const v = id => $(id).value.trim();
     const date = new Date(v('date') + 'T00:00').toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
-    const texte = `Bonjour Nadrey Divine Beauty 👑\nJe souhaite prendre rendez-vous :\n• Nom : ${v('nom')}\n• Téléphone : ${v('tel')}\n• Prestation : ${v('prestation')}\n• Date : ${date} à ${v('heure')}` + (v('message') ? `\n• Précisions : ${v('message')}` : '');
+    const liste = [...selection].map(c => "  – " + PRESTATIONS.find(p => p[0] === c)[1]).join("\n") || "  – À définir ensemble";
+    const texte = `Bonjour Nadrey Divine Beauty 👑\nJe souhaite réserver un fauteuil :\n${liste}\n• Nom : ${v('nom')}\n• Téléphone : ${v('tel')}\n• Date : ${date} à ${v('heure')}` + (v('message') ? `\n• Précisions : ${v('message')}` : '');
     window.open(lienWa(texte), '_blank');
   });
 
-  const obs = new IntersectionObserver(entrees => entrees.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } }), {threshold:.15});
+  // --- En-tête, menu mobile, apparitions, parallaxe des arches
+  const entete = $('entete');
+  const majEntete = () => entete.classList.toggle('defile', scrollY > 40);
+  addEventListener('scroll', majEntete); majEntete();
+  $('burger').addEventListener('click', () => $('menu').classList.toggle('ouvert'));
+  $('menu').querySelectorAll('a').forEach(a => a.addEventListener('click', () => $('menu').classList.remove('ouvert')));
+
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), {threshold:.12});
   document.querySelectorAll('.apparait').forEach(el => obs.observe(el));
+
+  if (matchMedia('(pointer:fine)').matches) {
+    $('accueil').addEventListener('mousemove', e => {
+      const x = (e.clientX / innerWidth - .5) * 2;
+      document.querySelectorAll('.arche').forEach(a => a.style.transform = `translateX(${x * a.dataset.p * -14}px) rotateY(${x * 4}deg)`);
+    });
+  }
 </script>
 </body>
 </html>
