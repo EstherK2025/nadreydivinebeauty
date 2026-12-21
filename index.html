@@ -53,28 +53,26 @@
   .burger span{position:absolute;left:0;width:100%;height:1.5px;background:var(--or-clair)}
   .burger span:nth-child(1){top:0}.burger span:nth-child(2){top:9px}.burger span:nth-child(3){top:18px}
 
-  /* ===== Héros : le salon aux arches ===== */
-  .hero{height:100vh;min-height:640px;position:relative;overflow:hidden;
-    background:radial-gradient(ellipse at 50% 110%,#4a2356 0%,transparent 60%),linear-gradient(180deg,#1b0b21 0%,#2a1232 60%,#3a1b44 100%)}
-  .plafond{position:absolute;top:0;left:0;right:0;height:120px;display:flex;justify-content:space-around;padding:0 10%}
-  .spot{position:relative;width:10px;height:26px;background:#0c040e;border-radius:3px;margin-top:84px}
-  .spot::after{content:"";position:absolute;top:24px;left:50%;width:220px;height:420px;transform:translateX(-50%);
-    background:linear-gradient(180deg,rgba(243,220,164,.22),transparent 75%);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);pointer-events:none}
-  .arches{position:absolute;inset:auto 0 0 0;height:78%;display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,3vw,48px);perspective:900px}
-  .arche{position:relative;width:clamp(120px,19vw,260px);height:92%;border-radius:999px 999px 0 0;
-    background:linear-gradient(180deg,#2c1335 0%,#1a0a1f 100%);
-    box-shadow:0 0 0 2px rgba(243,220,164,.85),0 0 25px 4px rgba(217,178,106,.55),inset 0 0 60px 10px rgba(217,178,106,.18);transition:transform .2s ease-out}
-  .arche.laterale{height:74%;opacity:.75}
-  .arche.laterale.loin{height:58%;opacity:.45}
-  .arche-centre{display:grid;place-items:center;padding-bottom:20%}
-  .arche-centre img{width:72%;filter:drop-shadow(0 0 22px rgba(243,220,164,.45));animation:flotte 6s ease-in-out infinite}
-  @keyframes flotte{50%{transform:translateY(-10px)}}
-  .sol{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,#3b1d45,#24102c);border-top:1px solid rgba(217,178,106,.3)}
-  .hero-texte{position:absolute;left:0;right:0;bottom:19%;text-align:center;z-index:3;pointer-events:none}
-  .hero-texte h1{font-size:clamp(2rem,5.5vw,4.4rem);letter-spacing:.22em;color:var(--creme);text-shadow:0 4px 30px rgba(0,0,0,.6)}
-  .hero-texte .script{font-size:clamp(1.6rem,3.5vw,2.6rem);display:block;margin-top:.2rem}
-  .hero-bas{position:absolute;bottom:4%;left:0;right:0;z-index:3;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
-  .hero-bas .btn:not(.btn-plein){background:rgba(20,8,24,.5);backdrop-filter:blur(4px)}
+  /* ===== Héros : vidéo sur fond blanc ===== */
+  .hero{background:#fdfdfd;color:var(--prune);text-align:center;padding:84px 0 64px;position:relative;overflow:hidden;
+    border-radius:0 0 50% 50% / 0 0 70px 70px}
+  .hero-video{display:block;margin:0 auto;width:min(1100px,96vw,calc((100vh - 290px) * 1.779));aspect-ratio:1600/900;object-fit:cover;background:#fdfdfd;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(180deg,transparent,#000 3%,#000 97%,transparent);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(180deg,transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}
+  .hero-bas{margin-top:.4rem;padding:0 1rem}
+  .hero-bas .script{color:var(--violet);font-size:clamp(1.7rem,3vw,2.4rem);display:block;line-height:1.2}
+  .hero-bas .maj{font-size:.66rem;color:#8a7468;display:block;margin:.4rem 0 1.5rem}
+  .hero-boutons{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+  .hero .btn:not(.btn-plein){border-color:var(--violet);color:var(--violet)}
+  .hero .btn:not(.btn-plein):hover{background:var(--violet);color:#fff}
+  .invisible{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* En-tête au-dessus du héros blanc */
+  .logo .logo-clair{display:none}
+  header:not(.defile) .logo .logo-clair{display:block}
+  header:not(.defile) .logo .logo-fonce{display:none}
+  header:not(.defile) .logo span,header:not(.defile) .sac-btn{color:var(--violet)}
+  header:not(.defile) .burger span{background:var(--violet)}
 
   /* ===== Bienvenue ===== */
   .bienvenue-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:5rem;align-items:center}
@@ -223,6 +221,11 @@
     .medaillon{max-width:320px;margin:auto}
     .galerie-grille{grid-template-columns:repeat(2,1fr)}
   }
+  @media(min-width:821px){
+    header:not(.defile) .menu a{color:var(--prune-2)}
+    header:not(.defile) .menu .btn{border-color:var(--violet);color:var(--violet)}
+    header:not(.defile) .menu .btn:hover{background:var(--violet);color:#fff}
+  }
   @media(max-width:820px){
     .burger{display:block}
     .menu{position:fixed;top:84px;left:0;right:0;flex-direction:column;background:rgba(20,8,24,.97);padding:2rem;gap:1.6rem;transform:translateY(-130%);transition:transform .4s}
@@ -234,13 +237,12 @@
     .panneau{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
     .panneau .ecran{grid-column:1/-1}
     .fente,.bac{display:none}
-    .arche.laterale.loin{display:none}
     .section{padding:90px 0}
     .logo span{font-size:1rem}
-    .hero-texte{bottom:30%}
-    .arche-centre{place-items:start center;padding:28% 0 0}
-    .hero-bas{flex-direction:column;align-items:center;gap:.7rem;bottom:5%}
-    .hero-bas .btn{width:250px;text-align:center;padding:.9rem 1rem}
+    .hero{padding:96px 0 56px;border-radius:0 0 50% 50% / 0 0 36px 36px}
+    .hero-video{width:100vw}
+    .hero-boutons{flex-direction:column;align-items:center;gap:.7rem}
+    .hero-boutons .btn{width:250px;text-align:center;padding:.9rem 1rem}
     .wa{width:50px;height:50px;right:14px;bottom:14px}
   }
 </style>
@@ -249,7 +251,7 @@
 
 <header id="entete">
   <div class="conteneur nav">
-    <a href="#accueil" class="logo"><img src="images/logo-or.png" alt="Logo Nadrey Divine Beauty"><span>Nadrey</span></a>
+    <a href="#accueil" class="logo"><img class="logo-clair" src="images/logo.png" alt="Logo Nadrey Divine Beauty"><img class="logo-fonce" src="images/logo-or.png" alt=""><span>Nadrey</span></a>
     <div class="nav-droite" style="display:flex;align-items:center;gap:2.3rem">
       <ul class="menu" id="menu">
         <li><a href="#bienvenue">Le salon</a></li>
@@ -269,22 +271,15 @@
 
 <!-- ===== Héros ===== -->
 <section class="hero" id="accueil">
-  <div class="plafond"><div class="spot"></div><div class="spot"></div><div class="spot"></div><div class="spot"></div></div>
-  <div class="arches" id="arches">
-    <div class="arche laterale loin" data-p="-.6"></div>
-    <div class="arche laterale" data-p="-.35"></div>
-    <div class="arche arche-centre" data-p="0"><img src="images/logo-or.png" alt=""></div>
-    <div class="arche laterale" data-p=".35"></div>
-    <div class="arche laterale loin" data-p=".6"></div>
-  </div>
-  <div class="sol"></div>
-  <div class="hero-texte">
-    <h1>Nadrey Divine Beauty</h1>
-    <span class="script">Votre beauté, notre passion !</span>
-  </div>
+  <h1 class="invisible">Nadrey Divine Beauty — salon de coiffure et onglerie à Hann Maristes 1, Dakar</h1>
+  <video class="hero-video" id="hero-video" src="images/hero.mp4" poster="images/hero.jpg" autoplay muted loop playsinline aria-label="Nadrey Divine Beauty"></video>
   <div class="hero-bas">
-    <a href="#prestations" class="btn btn-plein">Réserver un fauteuil</a>
-    <a href="#bienvenue" class="btn">Découvrir le salon</a>
+    <span class="script">Votre beauté, notre passion !</span>
+    <span class="maj">Coiffure &amp; onglerie · Hann Maristes 1, Dakar</span>
+    <div class="hero-boutons">
+      <a href="#prestations" class="btn btn-plein">Réserver un fauteuil</a>
+      <a href="#bienvenue" class="btn">Découvrir le salon</a>
+    </div>
   </div>
 </section>
 
@@ -542,11 +537,11 @@
     window.open(lienWa(texte), '_blank');
   });
 
-  // --- En-tête, menu mobile, apparitions, parallaxe des arches
+  // --- En-tête, menu mobile, apparitions
   const entete = $('entete');
-  const majEntete = () => entete.classList.toggle('defile', scrollY > 40);
+  const majEntete = () => entete.classList.toggle('defile', scrollY > 40 || $('menu').classList.contains('ouvert'));
   addEventListener('scroll', majEntete); majEntete();
-  $('burger').addEventListener('click', () => $('menu').classList.toggle('ouvert'));
+  $('burger').addEventListener('click', () => { $('menu').classList.toggle('ouvert'); majEntete(); });
   $('menu').querySelectorAll('a').forEach(a => a.addEventListener('click', () => $('menu').classList.remove('ouvert')));
 
 
@@ -593,12 +588,7 @@
   const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), {threshold:.12});
   document.querySelectorAll('.apparait').forEach(el => obs.observe(el));
 
-  if (matchMedia('(pointer:fine)').matches) {
-    $('accueil').addEventListener('mousemove', e => {
-      const x = (e.clientX / innerWidth - .5) * 2;
-      document.querySelectorAll('.arche').forEach(a => a.style.transform = `translateX(${x * a.dataset.p * -14}px) rotateY(${x * 4}deg)`);
-    });
-  }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('hero-video').pause();
 </script>
 </body>
 </html>
