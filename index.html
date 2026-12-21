@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nadrey Divine Beauty — Salon de coiffure à Hann Maristes</title>
+<meta name="description" content="Nadrey Divine Beauty, salon de coiffure à Hann Maristes 1 : tresses, twists, nattes, tissages, perruques et soins. Votre beauté, notre passion !">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --violet:#5a1b73; --violet-fonce:#3d0f52; --violet-clair:#f4ecf8; --lilas:#e7d6f0;
+    --or:#d4a63a; --or-clair:#f3d98b; --texte:#2b1a33; --gris:#6d5f75; --blanc:#fff;
+    --rayon:18px; --ombre:0 12px 35px rgba(61,15,82,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',sans-serif;color:var(--texte);background:var(--blanc);line-height:1.65}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.2}
+  .conteneur{width:min(1150px,92%);margin:auto}
+  .section{padding:90px 0}
+  .surtitre{color:var(--or);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;margin-bottom:.6rem}
+  .titre{font-size:clamp(1.9rem,4vw,2.7rem);color:var(--violet);margin-bottom:1rem}
+  .centre{text-align:center}
+  .intro{max-width:640px;margin:0 auto 3rem;color:var(--gris)}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.8rem;border-radius:50px;font-weight:600;text-decoration:none;border:none;cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-or{background:linear-gradient(135deg,var(--or-clair),var(--or));color:var(--violet-fonce);box-shadow:0 8px 22px rgba(212,166,58,.4)}
+  .btn-contour{border:2px solid var(--blanc);color:var(--blanc)}
+  .btn-violet{background:var(--violet);color:var(--blanc)}
+
+  /* En-tête */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+  header.defile{background:rgba(255,255,255,.97);box-shadow:0 4px 20px rgba(0,0,0,.08)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+  .logo-rond{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--violet-fonce));display:grid;place-items:center;color:var(--or-clair);font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;border:2px solid var(--or)}
+  .logo-texte{line-height:1.1;color:var(--blanc);transition:color .3s}
+  .logo-texte strong{font-family:'Playfair Display',serif;font-size:1.3rem;display:block}
+  .logo-texte span{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+  header.defile .logo-texte{color:var(--violet)}
+  .menu{display:flex;gap:2rem;list-style:none;align-items:center}
+  .menu a{text-decoration:none;color:var(--blanc);font-weight:500;font-size:.95rem;transition:color .2s}
+  header.defile .menu a{color:var(--texte)}
+  .menu a:hover{color:var(--or)!important}
+  .menu .btn{padding:.6rem 1.3rem;color:var(--violet-fonce)!important}
+  .burger{display:none;background:none;border:none;cursor:pointer;width:32px;height:24px;position:relative}
+  .burger span{position:absolute;left:0;width:100%;height:3px;border-radius:3px;background:var(--blanc);transition:.3s}
+  header.defile .burger span{background:var(--violet)}
+  .burger span:nth-child(1){top:0}.burger span:nth-child(2){top:10px}.burger span:nth-child(3){top:20px}
+
+  /* Héros */
+  .hero{min-height:100vh;display:flex;align-items:center;color:var(--blanc);position:relative;overflow:hidden;
+    background:radial-gradient(circle at 80% 20%,rgba(212,166,58,.25),transparent 40%),linear-gradient(135deg,var(--violet-fonce) 0%,var(--violet) 55%,#8a3aa8 100%)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:26px 26px}
+  .hero-grille{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding-top:80px}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);margin-bottom:1rem}
+  .hero h1 em{color:var(--or-clair);font-style:italic}
+  .hero p.slogan{font-family:'Playfair Display',serif;font-style:italic;font-size:1.4rem;color:var(--or-clair);margin-bottom:1rem}
+  .hero p.texte{opacity:.9;max-width:520px;margin-bottom:2rem}
+  .hero-boutons{display:flex;gap:1rem;flex-wrap:wrap}
+  .hero-image{position:relative}
+  .hero-image img{border-radius:24px;border:4px solid var(--or);box-shadow:0 25px 60px rgba(0,0,0,.35);transform:rotate(2deg)}
+  .badge{position:absolute;bottom:-18px;left:-18px;background:var(--blanc);color:var(--violet);padding:1rem 1.3rem;border-radius:16px;box-shadow:var(--ombre);font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:.6rem}
+  .badge b{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--or)}
+
+  /* À propos */
+  .apropos-grille{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .apropos-visuel{background:linear-gradient(160deg,var(--lilas),var(--violet-clair));border-radius:var(--rayon);padding:3rem;position:relative}
+  .apropos-visuel blockquote{font-family:'Playfair Display',serif;font-size:1.6rem;font-style:italic;color:var(--violet)}
+  .apropos-visuel blockquote::before{content:"“";font-size:5rem;color:var(--or);line-height:0;display:block;margin:1.5rem 0 .8rem}
+  .atouts{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2rem}
+  .atout{display:flex;gap:.8rem;align-items:flex-start}
+  .atout i{flex:0 0 40px;height:40px;border-radius:12px;background:var(--violet-clair);display:grid;place-items:center;font-style:normal;font-size:1.2rem}
+  .atout h3{font-family:'Poppins',sans-serif;font-size:.98rem;color:var(--violet)}
+  .atout p{font-size:.85rem;color:var(--gris)}
+
+  /* Services */
+  .services{background:var(--violet-clair)}
+  .cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.6rem}
+  .carte{background:var(--blanc);border-radius:var(--rayon);padding:2rem;box-shadow:var(--ombre);transition:transform .25s;border-top:4px solid var(--or)}
+  .carte:hover{transform:translateY(-6px)}
+  .carte .icone{font-size:2rem;margin-bottom:.8rem}
+  .carte h3{color:var(--violet);font-size:1.3rem;margin-bottom:.5rem}
+  .carte p{color:var(--gris);font-size:.92rem;margin-bottom:1rem}
+  .carte ul{list-style:none;font-size:.88rem}
+  .carte li{padding:.35rem 0;border-bottom:1px dashed var(--lilas)}
+  .carte li::before{content:"✦ ";color:var(--or)}
+
+  /* Ouverture */
+  .ouverture-boite{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:center;background:linear-gradient(135deg,var(--violet-fonce),var(--violet));color:var(--blanc);border-radius:28px;padding:3rem;box-shadow:var(--ombre)}
+  .ouverture-boite img{border-radius:18px;border:3px solid var(--or)}
+  .ouverture-boite .titre{color:var(--or-clair)}
+  .ouverture-boite p{opacity:.92;margin-bottom:1rem}
+  .etiquette{display:inline-block;background:rgba(255,255,255,.12);border:1px solid var(--or);color:var(--or-clair);padding:.35rem .9rem;border-radius:30px;font-size:.8rem;margin-bottom:1rem}
+
+  /* Réservation */
+  .reserv-grille{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  form{background:var(--blanc);border-radius:var(--rayon);padding:2.2rem;box-shadow:var(--ombre);display:grid;gap:1rem}
+  label{font-size:.85rem;font-weight:500;color:var(--violet);display:block;margin-bottom:.3rem}
+  input,select,textarea{width:100%;padding:.85rem 1rem;border:1.5px solid var(--lilas);border-radius:12px;font-family:inherit;font-size:.95rem;background:#fdfbfe;transition:border-color .2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--violet)}
+  .deux{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .infos{display:grid;gap:1.2rem}
+  .info{display:flex;gap:1rem;background:var(--violet-clair);padding:1.3rem;border-radius:16px}
+  .info i{font-style:normal;font-size:1.5rem}
+  .info h3{font-family:'Poppins',sans-serif;font-size:1rem;color:var(--violet)}
+  .info p{font-size:.9rem;color:var(--gris)}
+  .horaires{width:100%;font-size:.9rem;border-collapse:collapse;color:var(--gris)}
+  .horaires td{padding:.2rem 0}
+  .horaires td:last-child{text-align:right;font-weight:500;color:var(--texte)}
+  .carte-map{border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre);height:320px;margin-top:1.2rem}
+  .carte-map iframe{width:100%;height:100%;border:0}
+
+  /* Pied */
+  footer{background:var(--violet-fonce);color:rgba(255,255,255,.8);padding:3rem 0 1.5rem;text-align:center}
+  footer .logo{justify-content:center;margin-bottom:1rem}
+  footer .logo-texte{color:var(--blanc)}
+  footer .slogan{font-family:'Playfair Display',serif;font-style:italic;color:var(--or-clair);margin-bottom:1.5rem}
+  .reseaux{display:flex;gap:1rem;justify-content:center;margin-bottom:2rem}
+  .reseaux a{width:42px;height:42px;border-radius:50%;border:1px solid var(--or);display:grid;place-items:center;text-decoration:none;color:var(--or-clair);font-weight:600;transition:background .2s}
+  .reseaux a:hover{background:var(--or);color:var(--violet-fonce)}
+  footer small{display:block;border-top:1px solid rgba(255,255,255,.12);padding-top:1.2rem;font-size:.8rem}
+
+  .whatsapp-flottant{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 25px rgba(0,0,0,.25);z-index:60;transition:transform .2s}
+  .whatsapp-flottant:hover{transform:scale(1.08)}
+  .whatsapp-flottant svg{width:32px;height:32px;fill:#fff}
+
+  .apparait{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+  .apparait.visible{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .hero-grille,.apropos-grille,.ouverture-boite,.reserv-grille{grid-template-columns:1fr}
+    .hero-image{max-width:420px;margin:auto}
+    .burger{display:block}
+    .menu{position:fixed;top:78px;left:0;right:0;background:var(--blanc);flex-direction:column;padding:1.5rem;gap:1.2rem;box-shadow:0 10px 20px rgba(0,0,0,.1);transform:translateY(-150%);transition:transform .35s;z-index:-1}
+    .menu.ouvert{transform:none}
+    .menu a{color:var(--texte)}
+    .section{padding:70px 0}
+    .ouverture-boite{padding:2rem}
+  }
+  @media(max-width:520px){.atouts,.deux{grid-template-columns:1fr}.badge{left:8px}}
+</style>
+</head>
+<body>
+
+<header id="entete">
+  <div class="conteneur nav">
+    <a href="#accueil" class="logo">
+      <div class="logo-rond">N</div>
+      <div class="logo-texte"><strong>Nadrey</strong><span>Divine Beauty</span></div>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#apropos">Le salon</a></li>
+      <li><a href="#services">Prestations</a></li>
+      <li><a href="#ouverture">Actualité</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="btn btn-or">Prendre RDV</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="accueil">
+  <div class="conteneur hero-grille">
+    <div>
+      <p class="surtitre">Salon de coiffure · Hann Maristes 1</p>
+      <h1>Révélez votre <em>beauté divine</em></h1>
+      <p class="slogan">Votre beauté, notre passion !</p>
+      <p class="texte">Tresses, twists, nattes, tissages et soins capillaires : notre équipe sublime vos cheveux avec soin et créativité, dans un espace chaleureux pensé pour vous.</p>
+      <div class="hero-boutons">
+        <a href="#contact" class="btn btn-or">Réserver maintenant</a>
+        <a href="#services" class="btn btn-contour">Nos prestations</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="images/affiche.webp" alt="Affiche de la grande ouverture du salon Nadrey Divine Beauty">
+      <div class="badge"><b>✦</b> Nouveau salon<br>à Hann Maristes</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="apropos">
+  <div class="conteneur apropos-grille">
+    <div class="apropos-visuel apparait">
+      <blockquote>Chaque cliente mérite de repartir en se sentant reine.</blockquote>
+      <p style="margin-top:1rem;color:var(--gris)">— L'équipe Nadrey Divine Beauty</p>
+    </div>
+    <div class="apparait">
+      <p class="surtitre">Le salon</p>
+      <h2 class="titre">Un nouvel espace beauté, rien que pour vous</h2>
+      <p style="color:var(--gris)">Nadrey Divine Beauty vous accueille dans son nouveau local, à côté de la Pharmacie Radja, derrière la Grande Mosquée de Hann Maristes 1. Que vous cherchiez une coiffure protectrice, un style pour un grand événement ou simplement un moment de détente, nous prenons le temps de vous écouter et de vous conseiller.</p>
+      <div class="atouts">
+        <div class="atout"><i>✂️</i><div><h3>Savoir-faire</h3><p>Des coiffeuses passionnées et expérimentées</p></div></div>
+        <div class="atout"><i>💜</i><div><h3>Accueil</h3><p>Un cadre chaleureux et soigné</p></div></div>
+        <div class="atout"><i>✨</i><div><h3>Qualité</h3><p>Mèches et produits sélectionnés</p></div></div>
+        <div class="atout"><i>👑</i><div><h3>Sur mesure</h3><p>Un style adapté à chaque visage</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="conteneur">
+    <div class="centre">
+      <p class="surtitre">Prestations</p>
+      <h2 class="titre">Nos services</h2>
+      <p class="intro">Des coiffures tendance aux soins réparateurs, découvrez tout ce que nous proposons. Tarifs sur demande, selon la longueur et le modèle choisi.</p>
+    </div>
+    <div class="cartes">
+      <div class="carte apparait"><div class="icone">🧶</div><h3>Tresses &amp; twists</h3><p>Des coiffures protectrices élégantes et durables.</p>
+        <ul><li>Box braids</li><li>Twists / vanilles</li><li>Passion &amp; kinky twists</li><li>Knotless braids</li></ul></div>
+      <div class="carte apparait"><div class="icone">🌀</div><h3>Nattes &amp; tissages</h3><p>Des styles nets, du quotidien aux grandes occasions.</p>
+        <ul><li>Nattes collées</li><li>Cornrows stylisés</li><li>Tissage (closure / frontal)</li><li>Pose de perruque</li></ul></div>
+      <div class="carte apparait"><div class="icone">💧</div><h3>Soins capillaires</h3><p>Pour des cheveux forts, hydratés et en bonne santé.</p>
+        <ul><li>Shampoing &amp; soin profond</li><li>Défrisage</li><li>Brushing &amp; mise en plis</li><li>Coloration</li></ul></div>
+      <div class="carte apparait"><div class="icone">👑</div><h3>Occasions spéciales</h3><p>Mariages, baptêmes, fêtes : soyez la plus belle.</p>
+        <ul><li>Chignons &amp; coiffures de mariée</li><li>Coiffures de cérémonie</li><li>Coiffure enfant</li><li>Conseil personnalisé</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ouverture">
+  <div class="conteneur">
+    <div class="ouverture-boite apparait">
+      <img src="images/affiche.webp" alt="Affiche Grande Ouverture : 20 % de réduction sur la main d'œuvre du 5 au 12 décembre 2026">
+      <div>
+        <span class="etiquette">Actualité · Décembre 2026</span>
+        <h2 class="titre">Merci pour notre grande ouverture !</h2>
+        <p>Du samedi 5 au samedi 12 décembre 2026, vous avez été nombreuses à découvrir notre nouveau salon et à profiter de <strong>20 % de réduction sur la main d'œuvre</strong>. Merci pour votre confiance et votre accueil !</p>
+        <p>Notre équipe continue de vous recevoir dans notre nouvel espace beauté. Suivez-nous pour ne manquer aucune prochaine offre.</p>
+        <a href="#contact" class="btn btn-or">Prendre rendez-vous</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact" style="background:var(--violet-clair)">
+  <div class="conteneur">
+    <div class="centre">
+      <p class="surtitre">Rendez-vous</p>
+      <h2 class="titre">Réservez votre moment beauté</h2>
+      <p class="intro">Remplissez le formulaire : votre demande s'ouvre directement dans WhatsApp, et nous vous confirmons le créneau rapidement.</p>
+    </div>
+    <div class="reserv-grille">
+      <form id="formulaire">
+        <div class="deux">
+          <div><label for="nom">Nom complet</label><input id="nom" required placeholder="Votre nom"></div>
+          <div><label for="tel">Téléphone</label><input id="tel" type="tel" required placeholder="77 000 00 00"></div>
+        </div>
+        <div><label for="prestation">Prestation souhaitée</label>
+          <select id="prestation" required>
+            <option value="">— Choisir —</option>
+            <option>Tresses / Box braids</option><option>Twists / Vanilles</option><option>Nattes collées</option>
+            <option>Tissage / Perruque</option><option>Soin capillaire</option><option>Coiffure de cérémonie</option><option>Autre</option>
+          </select></div>
+        <div class="deux">
+          <div><label for="date">Date souhaitée</label><input id="date" type="date" required></div>
+          <div><label for="heure">Heure</label><input id="heure" type="time" required></div>
+        </div>
+        <div><label for="message">Précisions (longueur, couleur…)</label><textarea id="message" rows="3" placeholder="Ex. : twists longueur taille, ombré cuivré"></textarea></div>
+        <button type="submit" class="btn btn-violet" style="justify-content:center">Envoyer ma demande sur WhatsApp</button>
+      </form>
+
+      <div>
+        <div class="infos">
+          <div class="info"><i>📍</i><div><h3>Adresse</h3><p>À côté de la Pharmacie Radja,<br>derrière la Grande Mosquée, Hann Maristes 1 — Dakar</p></div></div>
+          <div class="info"><i>📞</i><div><h3>Téléphone / WhatsApp</h3><p><a href="tel:+221000000000" id="lien-tel">+221 XX XXX XX XX</a></p></div></div>
+          <div class="info"><i>🕘</i><div style="flex:1"><h3>Horaires</h3>
+            <table class="horaires">
+              <tr><td>Lundi – Vendredi</td><td>9h – 20h</td></tr>
+              <tr><td>Samedi</td><td>9h – 21h</td></tr>
+              <tr><td>Dimanche</td><td>Sur rendez-vous</td></tr>
+            </table></div></div>
+        </div>
+        <div class="carte-map">
+          <iframe title="Localisation du salon" loading="lazy" src="https://www.google.com/maps?q=Pharmacie+Radja+Hann+Maristes+Dakar&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="conteneur">
+    <a href="#accueil" class="logo"><div class="logo-rond">N</div><div class="logo-texte"><strong>Nadrey</strong><span>Divine Beauty</span></div></a>
+    <p class="slogan">Votre beauté, notre passion !</p>
+    <div class="reseaux">
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="TikTok">TT</a>
+    </div>
+    <small>© <span id="annee"></span> Nadrey Divine Beauty · Hann Maristes 1, Dakar</small>
+  </div>
+</footer>
+
+<a class="whatsapp-flottant" id="wa-flottant" href="#" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.9 1.9 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.3 3.7C18.1 1.5 15.1.2 12 .2 5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.3z"/></svg>
+</a>
+
+<script>
+  // ⚠️ À REMPLACER : numéro WhatsApp du salon, format international sans + ni espaces (ex. 221771234567)
+  const NUMERO_WHATSAPP = "221000000000";
+
+  const lienWa = (texte) => `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(texte)}`;
+  document.getElementById('wa-flottant').href = lienWa("Bonjour Nadrey Divine Beauty, je souhaite prendre rendez-vous.");
+  document.getElementById('lien-tel').href = "tel:+" + NUMERO_WHATSAPP;
+  document.getElementById('annee').textContent = new Date().getFullYear();
+  document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+  const entete = document.getElementById('entete');
+  const majEntete = () => entete.classList.toggle('defile', window.scrollY > 40);
+  window.addEventListener('scroll', majEntete); majEntete();
+
+  const menu = document.getElementById('menu');
+  document.getElementById('burger').addEventListener('click', () => { menu.classList.toggle('ouvert'); entete.classList.add('defile'); });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('ouvert')));
+
+  document.getElementById('formulaire').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const date = new Date(v('date') + 'T00:00').toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
+    const texte = `Bonjour Nadrey Divine Beauty 👑\nJe souhaite prendre rendez-vous :\n• Nom : ${v('nom')}\n• Téléphone : ${v('tel')}\n• Prestation : ${v('prestation')}\n• Date : ${date} à ${v('heure')}` + (v('message') ? `\n• Précisions : ${v('message')}` : '');
+    window.open(lienWa(texte), '_blank');
+  });
+
+  const obs = new IntersectionObserver(entrees => entrees.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } }), {threshold:.15});
+  document.querySelectorAll('.apparait').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
